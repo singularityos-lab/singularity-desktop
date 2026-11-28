@@ -559,6 +559,16 @@
       <summary>Always Show the Accessibility Menu</summary>
       <description>Show the accessibility menu in the top bar even when no accessibility feature is on.</description>
     </key>
+    <key name="smart-display-night-mode" type="s">
+      <choices>
+        <choice value="auto"/>
+        <choice value="always"/>
+        <choice value="never"/>
+      </choices>
+      <default>'auto'</default>
+      <summary>Smart display night mode</summary>
+      <description>When to dim a smart display to a clock-only night screen: auto at night after two minutes without touch, always, or never.</description>
+    </key>
     <key name="form-factor" type="s">
       <choices>
         <choice value="auto"/>
@@ -567,6 +577,8 @@
         <choice value="phone"/>
         <choice value="tv"/>
         <choice value="watch"/>
+        <choice value="car"/>
+        <choice value="home"/>
       </choices>
       <default>'auto'</default>
       <summary>Form factor</summary>
