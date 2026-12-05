@@ -915,6 +915,16 @@
       <summary>Split screen keyboard</summary>
       <description>Show the full screen keyboard in two halves at the sides of the screen, for typing with the thumbs on a tablet.</description>
     </key>
+    <key name="touchpad-disable-while-typing" type="b">
+      <default>true</default>
+      <summary>Ignore the touchpad while typing</summary>
+      <description>Ignore touches on the touchpad for a moment after each key, so a palm resting on it does not move the pointer or click.</description>
+    </key>
+    <key name="touchpad-off-with-mouse" type="b">
+      <default>false</default>
+      <summary>Turn the touchpad off while a mouse is connected</summary>
+      <description>Stop the touchpad while an external mouse is connected, and turn it back on when the mouse is removed.</description>
+    </key>
     <key name="window-drag-modifier" type="s">
       <choices>
         <choice value="super"/>
