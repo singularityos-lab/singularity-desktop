@@ -910,6 +910,16 @@
       <summary>Touchpad gestures</summary>
       <description>Switch workspaces and open the overview and launcher by swiping with several fingers.</description>
     </key>
+    <key name="window-drag-modifier" type="s">
+      <choices>
+        <choice value="super"/>
+        <choice value="alt"/>
+        <choice value="none"/>
+      </choices>
+      <default>'super'</default>
+      <summary>Key for moving windows from anywhere</summary>
+      <description>Holding this key, drag a window with the left button to move it or with the right button to resize it: super, alt, or none to leave every click to applications.</description>
+    </key>
     <key name="gesture-fingers" type="s">
       <choices>
         <choice value="3"/>
