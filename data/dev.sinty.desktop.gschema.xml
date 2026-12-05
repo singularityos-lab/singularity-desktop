@@ -605,6 +605,11 @@
       <summary>Animation Duration Multiplier</summary>
       <description>Multiplies every Singularity animation duration. Values above 1 slow animations down for debugging.</description>
     </key>
+    <key name="dink" type="b">
+      <default>false</default>
+      <summary>D-Ink</summary>
+      <description>Show the screen like electronic paper: shades of grey, no animations and no translucent surfaces, in the light or the dark scheme.</description>
+    </key>
     <key name="color-filter" type="s">
       <choices>
         <choice value="none"/>
