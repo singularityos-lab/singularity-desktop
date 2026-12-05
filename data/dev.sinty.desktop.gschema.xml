@@ -910,6 +910,11 @@
       <summary>Touchpad gestures</summary>
       <description>Switch workspaces and open the overview and launcher by swiping with several fingers.</description>
     </key>
+    <key name="osk-split" type="b">
+      <default>false</default>
+      <summary>Split screen keyboard</summary>
+      <description>Show the full screen keyboard in two halves at the sides of the screen, for typing with the thumbs on a tablet.</description>
+    </key>
     <key name="window-drag-modifier" type="s">
       <choices>
         <choice value="super"/>
