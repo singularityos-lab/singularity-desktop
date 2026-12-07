@@ -519,7 +519,7 @@
       <description>Order of tiles in the quick settings editor.</description>
     </key>
     <key name="quick-settings-active-tiles" type="as">
-      <default>['wifi', 'bluetooth', 'theme', 'night-light', 'airplane-mode', 'keyboard-light', 'audio', 'power-profile', 'do-not-disturb', 'vpn', 'tiling', 'hotspot', 'game-mode', 'stage-manager']</default>
+      <default>['wifi', 'bluetooth', 'theme', 'night-light', 'airplane-mode', 'auto-rotate', 'keyboard-light', 'audio', 'power-profile', 'do-not-disturb', 'vpn', 'tiling', 'hotspot', 'game-mode', 'stage-manager']</default>
       <summary>Visible quick settings tiles</summary>
       <description>Tiles shown in quick settings.</description>
     </key>
@@ -1187,6 +1187,21 @@
       <default>'suspend'</default>
       <summary>When the lid is closed</summary>
       <description>What happens when the laptop lid is closed and no external display is connected: suspend, lock or nothing.</description>
+    </key>
+    <key name="orientation-lock" type="b">
+      <default>false</default>
+      <summary>Keep the screen from turning</summary>
+      <description>When false, the built-in screen of a tablet, phone or convertible in tablet mode follows the way the device is held.</description>
+    </key>
+    <key name="fold-close-action" type="s">
+      <choices>
+        <choice value="continue"/>
+        <choice value="lock"/>
+        <choice value="suspend"/>
+      </choices>
+      <default>'continue'</default>
+      <summary>When a foldable is folded</summary>
+      <description>continue moves the open apps to the outer screen and keeps them running, lock shows the lock screen on the outer screen, suspend puts the device to sleep.</description>
     </key>
     <key name="lid-close-docked-action" type="s">
       <choices>
