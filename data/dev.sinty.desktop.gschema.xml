@@ -503,7 +503,7 @@
     </key>
 
     <key name="auto-gtk-theming" type="b">
-      <default>false</default>
+      <default>true</default>
       <summary>Use the Singularity GTK theme for all apps</summary>
       <description>When enabled, GTK apps use the Singularity theme (built from the same tokens as the shell) with the dark/light preference synced, and the manual GTK theme overrides are locked.</description>
     </key>
