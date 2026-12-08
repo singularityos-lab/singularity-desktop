@@ -6,7 +6,7 @@
   <vendor>Singularity</vendor>
   <action id="dev.sinty.fprint-driver">
     <description>Manage fingerprint reader drivers</description>
-    <message>Authentication is required to install or remove a fingerprint reader driver</message>
+    <message>Authenticate to install or remove a fingerprint reader driver</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
