@@ -8,42 +8,14 @@ a development build as fast as possible.
 ## Quick Start
 
 ```bash
-# 1. Clone with submodules
-git clone --recurse-submodules https://github.com/singularityos-lab/singularity-desktop
+git clone https://github.com/singularityos-lab/singularity-desktop
 cd singularity-desktop
-
-# 2. Install dependencies (Fedora / Silverblue)
-sudo dnf install -y \
-  vala meson ninja-build \
-  gtk4-devel libadwaita-devel \
-  gtk4-layer-shell-devel \
-  wayland-devel wayland-protocols-devel \
-  vte291-gtk4-devel \
-  gtksourceview5-devel \
-  gstreamer1-devel gstreamer1-plugins-base-devel \
-  gstreamer1-plugins-good pipewire-gstreamer \
-  libpulse-devel \
-  polkit-devel \
-  json-glib-devel \
-  libpeas2-devel \
-  pipewire-devel
-
-# 3. Build
-meson setup build
-ninja -C build
-
-# 4. Deploy to your local user prefix
-bash scripts/deploy-to-host.sh
-
-# 5. Run (inside a labwc/Wayland session)
-singularity-desktop
+make APPS=system
+sudo make install
 ```
 
-Optional runtime: install `appmenu-gtk-module` (Debian/Ubuntu
-`appmenu-gtk3-module`, Arch AUR `appmenu-gtk-module`, Fedora via COPR) so
-third-party GTK apps publish their menu bar to the panel global menu. First-party
-apps do not need it. Firefox only exports its menu over X11, so its global menu
-shows only under XWayland (`MOZ_ENABLE_WAYLAND=0`).
+See [README.md](README.md) for the other build options. Each component lives in
+its own repository, included as a submodule: send changes there.
 
 ---
 
@@ -62,71 +34,25 @@ Open a PR against `main`. Keep PRs focused - one feature or fix per PR.
 
 ## Code Style
 
-Language: **Vala** (GTK4, no Adwaita dependency in core shell).
+Language: **Foundation**.
 
-- 4-space indentation, no tabs
-- Class names: `PascalCase`
-- Methods/fields: `snake_case`
-- Signals: `snake_case` (e.g. `monitors_changed`)
-- Private fields: `_snake_case` (underscore prefix)
-- Never use `var` when the type is not obvious from the right-hand side
-- Prefer `GLib.Subprocess.newv()` over `sh -c` for subprocess spawning
-- Never use `Gtk.MessageDialog` - use inline `Gtk.InfoBar` or a custom `SettingsPage`
-- Timers (`Timeout.add`, `Idle.add`) must store their ID and cancel in `dispose()`
-- Keep files focused: one primary class per `.vala` file, named after the class (e.g. `ScreenshotPortal` -> `screenshot.vala`). Redundant suffixes in the filename (like `_portal` or `_manager`) should be avoided.
+- Format with `foundationc format --write .`
+- Handle the early case first and return, instead of `else if` chains
+- Widgets used by more than one program go in `libsinty`, app-specific ones stay in the app
+- Settings pages are **inline**, never modal dialogs
+- Timers keep their ID and are removed when their owner goes away
+- Colors, spacing and icons come from the theme, never from constants in an app
 
-### Widget Guidelines
-
-- New reusable widgets go in `subprojects/libsingularity/src/widgets/`
-- Shell-only widgets (need GtkLayerShell) go in `subprojects/libsingularity/src/shell/`
-- App-specific widgets stay in the app's own directory
-- Follow the `PreferencesGroup` / `SwitchRow` / `ActionRow` pattern for settings UI
-- Settings pages must be **inline** (no modals). Use `SettingsView.open_subpage()` for detail pages
-
-### Where system logic goes
-
-Headless system backends (D-Bus, sysfs, hardware managers with no GTK) live in
-`libsingularity-system` (`subprojects/libsingularity/src/system/`), not in the
-shell. They expose GObject properties and signals; the shell and apps wire them
-to the UI. A backend must not `using Gtk` or reference shell-only symbols
-(`SystemMonitor`, `AppSystem`, the `wayland_*` C bindings); if it does, it stays
-in the shell until that coupling is removed. `libsingularity-system` is built
-only with `-Dsystem=true` (the default), so apps that need only the UI toolkit
-build with `-Dlibsingularity:system=false` and avoid the heavy deps (libpulse,
-upower, gudev).
-
----
-
-## Architecture Overview
-
-```
-singularity-desktop/
-├── src/
-│   ├── core/           # Shell core: app_system, display_manager, shortcuts...
-│   ├── components/
-│   │   ├── dock/       # Dock (GTK Layer Shell)
-│   │   ├── panel/      # Top panel
-│   │   └── sidebar/    # Settings sidebar + pages
-│   ├── apps/           # Bundled apps (edit, files, terminal, write...)
-│   ├── wayland/        # C Wayland protocol bindings
-│   └── portal/         # xdg-desktop-portal implementation
-├── subprojects/
-│   └── libsingularity/ # Shared libraries:
-│       ├── src/ui/     #   libsingularity      (GTK4 UI toolkit)
-│       └── src/system/ #   libsingularity-system (headless system backends)
-└── docs/               # Architecture and feature plans
-```
+System backends without an interface (D-Bus, sysfs, hardware) stay in their own
+package, separate from the widgets that show them.
 
 ---
 
 ## Testing
 
-There is no automated test suite yet (Vala/GTK4 UI testing is hard). Please:
-
-1. **Build cleanly** - `ninja -C build` must produce zero errors and zero warnings
-2. **Deploy and run** - `bash scripts/deploy-to-host.sh`, restart the shell
-3. **Test your change** manually - cover the happy path and obvious edge cases
-4. **Check for timer leaks** - if you add a `Timeout.add`, make sure the ID is cancelled in `dispose()`
+1. **Check** the package you changed with `foundationc check .`
+2. **Run its tests** with `foundation test`
+3. **Build and run** it with `make COMPONENTS="<name>"`, then cover the common path and the obvious edge cases
 
 ---
 

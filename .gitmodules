@@ -265,9 +265,6 @@
 [submodule "subprojects/singularity-wave"]
 	path = subprojects/singularity-wave
 	url = https://github.com/singularityos-lab/singularity-wave.git
-[submodule "subprojects/vetro"]
-	path = subprojects/vetro
-	url = https://github.com/singularityos-lab/vetro.git
 [submodule "subprojects/sit"]
 	path = subprojects/sit
 	url = https://github.com/singularityos-lab/sit.git
@@ -276,3 +273,24 @@
 	path = subprojects/singularity-messages
 	url = https://github.com/singularityos-lab/singularity-messages.git
 	branch = main
+[submodule "subprojects/iride"]
+	path = subprojects/iride
+	url = https://github.com/singularityos-lab/iride.git
+[submodule "subprojects/libsinty"]
+	path = subprojects/libsinty
+	url = https://github.com/singularityos-lab/libsinty.git
+[submodule "subprojects/singularity-phone"]
+	path = subprojects/singularity-phone
+	url = https://github.com/singularityos-lab/singularity-phone.git
+[submodule "subprojects/packaging"]
+	path = subprojects/packaging
+	url = https://github.com/singularityos-lab/packaging.git
+[submodule "subprojects/singularity-app-installer"]
+	path = subprojects/singularity-app-installer
+	url = https://github.com/singularityos-lab/singularity-app-installer.git
+[submodule "subprojects/sinty-screen-reader"]
+	path = subprojects/sinty-screen-reader
+	url = https://github.com/singularityos-lab/sinty-screen-reader.git
+[submodule "subprojects/sinty-speechd"]
+	path = subprojects/sinty-speechd
+	url = https://github.com/singularityos-lab/sinty-speechd.git

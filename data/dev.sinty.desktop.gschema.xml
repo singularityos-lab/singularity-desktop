@@ -238,6 +238,11 @@
       <summary>Hand Control</summary>
       <description>Control the desktop using camera-tracked hand gestures.</description>
     </key>
+    <key name="hand-control-camera" type="s">
+      <default>''</default>
+      <summary>Hand Control camera</summary>
+      <description>The camera that follows the hands. When empty or disconnected, the first camera is used.</description>
+    </key>
     <key name="theme-mode" type="s">
       <default>'dual'</default>
       <summary>Theme Mode</summary>
@@ -1209,6 +1214,11 @@
       <default>{}</default>
       <summary>Tablet button actions</summary>
       <description>Action for each tablet button (Pad, Pad2 to Pad9): a mouse button, none, action:NAME for a shell action or key:SHORTCUT for a keyboard shortcut. Missing buttons are sent to the app.</description>
+    </key>
+    <key name="settings-page-usage" type="a{si}">
+      <default>{}</default>
+      <summary>Opened settings pages</summary>
+      <description>How many times each settings page was opened. The most opened ones become shortcuts.</description>
     </key>
   </schema>
 </schemalist>

@@ -1,9 +1,11 @@
-BUILD_DIR = build
-LABWC_DIR = subprojects/labwc
-LABWC_BUILD = $(LABWC_DIR)/build
-LIBINPUT_DIR = subprojects/libinput
-LIBINPUT_BUILD = $(LIBINPUT_DIR)/build
-LIBINPUT_OPTIONS = --prefix=/usr --buildtype=release -Ddocumentation=false -Ddebug-gui=false -Dtests=false -Dlibwacom=false -Dlua-plugins=disabled
+APPS ?= all
+COMPONENTS ?= $(APPS)
+CONTAINER ?= $(shell command -v podman 2>/dev/null || command -v docker 2>/dev/null)
+IMAGE ?= singularity-build
+BUILD_DIR ?= $(CURDIR)/build
+DESTDIR ?=
+BUILDER = subprojects/packaging/build
+STAGE = $(BUILD_DIR)/root
 FPRINT_DRIVERS_DIR = /var/lib/singularity/fprint
 GUSB_DIR = subprojects/libgusb
 GUSB_BUILD = $(GUSB_DIR)/build
@@ -18,58 +20,54 @@ LIBFPRINT_REPO = https://gitlab.freedesktop.org/3v1n0/libfprint.git
 LIBFPRINT_TAG = v1.94.9+tod1
 LIBFPRINT_COMMIT = d25fa50748d6edf5be0f472f157a3b3020cb4113
 LIBFPRINT_OPTIONS = --prefix=/usr --libdir=lib/x86_64-linux-gnu --buildtype=release --pkg-config-path=$(GUSB_STAGE)/lib/pkgconfig -Ddrivers=default -Dtod=true -Dintrospection=false -Ddoc=false -Dgtk-examples=false -Dinstalled-tests=false -Dudev_rules=disabled -Dudev_hwdb=disabled -Dtod_extra_drivers_dir=$(FPRINT_DRIVERS_DIR)/tod-1
-SIT_DIR = subprojects/sit
-SIT_BUILD = $(BUILD_DIR)-sit
-SIT_STAGE = $(abspath $(SIT_BUILD))/stage
-SIT_OPTIONS = --prefix=$(DEPLOY_PREFIX) --libdir=lib --buildtype=release --wrap-mode=nofallback -Dx11-backend=true -Dwayland-backend=true -Dbroadway-backend=false -Dmedia-gstreamer=enabled -Dprint-cups=enabled -Dcolord=enabled -Dvulkan=enabled -Dintrospection=disabled -Ddocumentation=false -Dscreenshots=false -Dman-pages=false -Dbuild-demos=false -Dbuild-testsuite=false -Dbuild-examples=false -Dbuild-tests=false
-SIT_GLIB_MINOR ?= 86
-SIT_COMPAT = -Dc_args="['-include','$(abspath scripts/sit-host-compat.h)','-DSIT_GLIB_MINOR=$(SIT_GLIB_MINOR)']" -Dc_link_args=-lm
-SIT_ENABLED = $(if $(wildcard $(SIT_DIR)/meson.build),sit)
-GESTURE_DIR = subprojects/singularity-gestures
-GESTURES ?= enabled
-APPS ?= all
-ifneq ($(SKIP_EXTRA),)
-APPS = core
-endif
-ifneq ($(SKIP_NONESSENTIAL),)
-APPS = essential
-endif
-export APPS
-DEPLOY_PREFIX ?= /opt/local
-PREFIX_OPTIONS = -Dprefix=$(DEPLOY_PREFIX) -Dlibdir=lib -Dlocalstatedir=/var/local
-DEVTOOLS_FRONTEND ?= $(HOME)/.cache/singularity-browser/devtools-frontend
-DEVTOOLS_OPTIONS = $(if $(wildcard $(DEVTOOLS_FRONTEND)/devtools_app.html),-Dsingularity-browser:devtools_frontend=$(DEVTOOLS_FRONTEND))
-MESON_OPTIONS = -Dgestures=$(GESTURES) -Dapps=$(APPS) $(PREFIX_OPTIONS) $(DEVTOOLS_OPTIONS)
 
-all: compile
+.DEFAULT_GOAL := all
 
-prepare-deps:
-	bash scripts/prepare-deps.sh
+all: image
+	mkdir -p $(BUILD_DIR)/work $(BUILD_DIR)/out $(STAGE)
+	$(CONTAINER) run --rm --security-opt label=disable \
+		-v $(CURDIR):/source:ro -v $(BUILD_DIR):/build \
+		-e HOME=/build/work/home -e FOUNDATION_HOME=/build/work/packages \
+		$(IMAGE) python3 /source/$(BUILDER)/build.py \
+		--sources /source/subprojects --source singularity-desktop=/source \
+		--work /build/work --out /build/out --root /build/root $(COMPONENTS)
 
-ifeq (install-app,$(firstword $(MAKECMDGOALS)))
-INSTALL_APPS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
-$(eval $(INSTALL_APPS):;@:)
-endif
+image: $(BUILDER)/Containerfile
+	@test -n "$(CONTAINER)" || { echo "Install podman or docker first." >&2; exit 1; }
+	$(CONTAINER) build -t $(IMAGE) -f $(BUILDER)/Containerfile $(BUILDER)
 
-install-app: $(BUILD_DIR)/build.ninja
-	DEPLOY_PREFIX=$(DEPLOY_PREFIX) BUILD_DIR=$(BUILD_DIR) bash scripts/install-app.sh $(INSTALL_APPS) $(APP)
+$(BUILDER)/Containerfile:
+	git submodule update --init --depth 1
 
-$(BUILD_DIR)/build.ninja: | gesture-runtime
-	meson setup $(BUILD_DIR) $(MESON_OPTIONS) || { rm -rf $(BUILD_DIR); meson setup $(BUILD_DIR) $(MESON_OPTIONS); }
+native:
+	mkdir -p $(BUILD_DIR)/work $(BUILD_DIR)/out $(STAGE)
+	python3 $(BUILDER)/build.py --sources subprojects --source singularity-desktop=. \
+		--work $(BUILD_DIR)/work --out $(BUILD_DIR)/out --root $(STAGE) $(COMPONENTS)
 
-$(LABWC_BUILD)/build.ninja:
-	meson setup $(LABWC_BUILD) $(LABWC_DIR) --prefix=/usr --buildtype=release -Dxwayland=enabled --force-fallback-for=wlroots-0.20,scenefx-0.5 -Dscenefx:default_library=static -Dscenefx:examples=false || { rm -rf $(LABWC_BUILD); meson setup $(LABWC_BUILD) $(LABWC_DIR) --prefix=/usr --buildtype=release -Dxwayland=enabled --force-fallback-for=wlroots-0.20,scenefx-0.5 -Dscenefx:default_library=static -Dscenefx:examples=false; }
+install:
+	@test -d $(STAGE)/usr || { echo "Run make first." >&2; exit 1; }
+	mkdir -p $(DESTDIR)/
+	cp -a --no-preserve=ownership $(STAGE)/. $(DESTDIR)/
+	@if [ -z "$(DESTDIR)" ]; then \
+		glib-compile-schemas /usr/share/glib-2.0/schemas; \
+		gtk-update-icon-cache -q -f -t /usr/share/icons/hicolor || true; \
+		update-desktop-database -q /usr/share/applications || true; \
+		systemctl daemon-reload || true; \
+	fi
 
-labwc: $(LABWC_BUILD)/build.ninja
-	grep -qs wlr_scene_blur_set_liquid $(LABWC_DIR)/subprojects/scenefx/include/scenefx/types/wlr_scene.h || { cd $(LABWC_DIR) && meson subprojects purge --confirm scenefx && meson subprojects download scenefx; }
-	meson compile -C $(LABWC_BUILD)
+install-fprint:
+	bash scripts/install-fprint.sh
 
-$(LIBINPUT_BUILD)/build.ninja:
-	meson setup $(LIBINPUT_BUILD) $(LIBINPUT_DIR) $(LIBINPUT_OPTIONS) || { rm -rf $(LIBINPUT_BUILD); meson setup $(LIBINPUT_BUILD) $(LIBINPUT_DIR) $(LIBINPUT_OPTIONS); }
+install-greeter:
+	systemd-sysusers
+	systemd-tmpfiles --create
+	systemctl enable --force singularity-greeter.service
 
-libinput: $(LIBINPUT_BUILD)/build.ninja
-	meson configure $(LIBINPUT_BUILD) -Dlibwacom=false
-	meson compile -C $(LIBINPUT_BUILD)
+schemas:
+	glib-compile-schemas --strict --dry-run data/
+
+clean:
+	rm -rf $(BUILD_DIR) $(LIBFPRINT_BUILD) $(GUSB_BUILD) $(GUSB_STAGE)
 
 $(GUSB_DIR)/meson.build:
 	git -c advice.detachedHead=false clone --depth 1 --branch $(GUSB_TAG) $(GUSB_REPO) $(GUSB_DIR)
@@ -97,90 +95,4 @@ libfprint: gusb $(LIBFPRINT_BUILD)/build.ninja
 libfprint-test: libfprint
 	LD_LIBRARY_PATH=$(GUSB_STAGE)/lib meson test -C $(LIBFPRINT_BUILD) --print-errorlogs --no-suite data
 
-$(SIT_BUILD)/build.ninja:
-	meson setup $(SIT_BUILD) $(SIT_DIR) $(SIT_OPTIONS) $(SIT_COMPAT) || { rm -rf $(SIT_BUILD); meson setup $(SIT_BUILD) $(SIT_DIR) $(SIT_OPTIONS) $(SIT_COMPAT); }
-
-sit: $(SIT_BUILD)/build.ninja
-	meson configure $(SIT_BUILD) $(filter -D%,$(SIT_OPTIONS)) $(SIT_COMPAT)
-	meson compile -C $(SIT_BUILD)
-	rm -rf $(SIT_STAGE)
-	meson install -C $(SIT_BUILD) --destdir $(SIT_STAGE) --quiet
-
-BUILD_LOCK ?= $(if $(wildcard $(BUILD_DIR)/.build.lock),flock $(BUILD_DIR)/.build.lock)
-
-compile: gesture-runtime $(BUILD_DIR)/build.ninja labwc libinput libfprint $(SIT_ENABLED)
-	$(BUILD_LOCK) meson configure $(BUILD_DIR) -Dapps=$(APPS) $(PREFIX_OPTIONS) $(DEVTOOLS_OPTIONS)
-	$(BUILD_LOCK) ninja -C $(BUILD_DIR) subprojects/libsingularity/Singularity-1.0.gir
-	mkdir -p $(HOME)/.local/share/gir-1.0
-	cp $(BUILD_DIR)/subprojects/libsingularity/Singularity-1.0.gir $(HOME)/.local/share/gir-1.0/
-	$(BUILD_LOCK) meson compile -C $(BUILD_DIR)
-
-clean:
-	rm -rf $(BUILD_DIR) $(SIT_BUILD) $(LABWC_BUILD) $(LIBINPUT_BUILD) $(LIBFPRINT_BUILD) $(GUSB_BUILD) $(GUSB_STAGE)
-
-install: compile
-	@if [ -n "$$container" ]; then \
-		echo "Inside container: bundling host libraries..."; \
-		mkdir -p $(BUILD_DIR)/extra-libs; \
-		find /usr/lib /usr/local/lib -name "libsfdo*.so*" -exec cp -a {} $(BUILD_DIR)/extra-libs/ \; 2>/dev/null || true; \
-		find /usr/lib /usr/local/lib -name "libgtk4-layer-shell*.so*" -exec cp -a {} $(BUILD_DIR)/extra-libs/ \; 2>/dev/null || true; \
-		find /usr/lib /usr/local/lib -name "libpeas-2*.so*" -exec cp -a {} $(BUILD_DIR)/extra-libs/ \; 2>/dev/null || true; \
-		if [ -n "$(SIT_ENABLED)" ]; then find /usr/lib /usr/local/lib -name "libjpeg.so.8*" -exec cp -a {} $(BUILD_DIR)/extra-libs/ \; 2>/dev/null || true; fi; \
-	fi
-	DEPLOY_PREFIX=$(DEPLOY_PREFIX) SIT_STAGE=$(if $(SIT_ENABLED),$(SIT_STAGE)) bash scripts/deploy-to-host.sh
-	@if [ -n "$$container" ]; then \
-		host-spawn systemctl --user try-restart xdg-desktop-portal-singularity.service || true; \
-	else \
-		systemctl --user try-restart xdg-desktop-portal-singularity.service || true; \
-	fi
-
-run: compile
-	mkdir -p $(BUILD_DIR)/share/applications
-	mkdir -p $(BUILD_DIR)/share/icons/hicolor/scalable/apps
-	cp data/*.desktop $(BUILD_DIR)/share/applications/
-	cp -r data/icons/* $(BUILD_DIR)/share/icons/
-	gtk-update-icon-cache -f -t $(BUILD_DIR)/share/icons/hicolor
-
-reconfigure:
-	meson setup $(BUILD_DIR) $(MESON_OPTIONS) --reconfigure
-	meson setup $(LABWC_BUILD) $(LABWC_DIR) --reconfigure --force-fallback-for=wlroots-0.20,scenefx-0.5 -Dscenefx:default_library=static -Dscenefx:examples=false
-
-schemas:
-	glib-compile-schemas data/
-
-install-session:
-	@if [ -n "$$container" ]; then \
-		host-spawn sh $(CURDIR)/scripts/run0-tty.sh bash $(CURDIR)/subprojects/singularity-session/scripts/install-session.sh; \
-		host-spawn sh $(CURDIR)/scripts/run0-tty.sh bash $(CURDIR)/subprojects/singularity-session/scripts/install-gdm-config.sh; \
-	else \
-		sh $(CURDIR)/scripts/run0-tty.sh bash $(CURDIR)/subprojects/singularity-session/scripts/install-session.sh; \
-		sh $(CURDIR)/scripts/run0-tty.sh bash $(CURDIR)/subprojects/singularity-session/scripts/install-gdm-config.sh; \
-	fi
-
-deploy-host:
-	@echo "NOTE: 'make deploy-host' is deprecated and now runs 'make install';"
-	@echo "      the install and deploy processes have been unified."
-	@$(MAKE) install
-
-gesture-runtime:
-ifeq ($(GESTURES),disabled)
-	@:
-else
-	@test -f $(GESTURE_DIR)/runtime/libmediapipe.so \
-		-a -f $(GESTURE_DIR)/runtime/hand_landmarker.task \
-		-a -f $(GESTURE_DIR)/runtime/face_landmarker.task \
-		-a -f $(GESTURE_DIR)/runtime/libonnxruntime.so \
-		-a -f $(GESTURE_DIR)/runtime/mobileone_s0_gaze.onnx \
-		-a -f $(GESTURE_DIR)/runtime/include/onnxruntime_c_api.h \
-		-a -f $(GESTURE_DIR)/runtime/include/onnxruntime_ep_c_api.h \
-		|| bash $(GESTURE_DIR)/scripts/bootstrap-runtime.sh
-endif
-
-install-greeter:
-	@if [ -n "$$container" ]; then \
-		host-spawn sh $(CURDIR)/scripts/run0-tty.sh bash $(CURDIR)/scripts/install-greeter.sh; \
-	else \
-		sh $(CURDIR)/scripts/run0-tty.sh bash $(CURDIR)/scripts/install-greeter.sh; \
-	fi
-
-.PHONY: all prepare-deps install-app compile sit labwc libinput gusb libfprint libfprint-test gesture-runtime clean install run reconfigure schemas deploy-host install-session install-greeter
+.PHONY: all image native install install-fprint install-greeter schemas gusb libfprint libfprint-test clean
