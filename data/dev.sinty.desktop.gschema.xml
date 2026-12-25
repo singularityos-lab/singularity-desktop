@@ -294,6 +294,11 @@
       <summary>Liquid Glass Refraction</summary>
       <description>How strongly the edge of liquid glass bends the backdrop.</description>
     </key>
+    <key name="wallpaper-lighting" type="b">
+      <default>true</default>
+      <summary>Light windows from the wallpaper</summary>
+      <description>Whether window shadows and edges follow the light of the wallpaper</description>
+    </key>
     <key name="liquid-highlight" type="i">
       <range min="0" max="100"/>
       <default>50</default>
