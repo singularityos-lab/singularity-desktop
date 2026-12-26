@@ -155,12 +155,12 @@ msgstr ""
 
 #: data/dev.sinty.desktop.gschema.xml:101
 #: src/components/sidebar/pages/desktop_page.vala:574
-msgid "Singularity Theme"
+msgid "Sinty Theme"
 msgstr ""
 
 #: data/dev.sinty.desktop.gschema.xml:102
 msgid ""
-"Name of the user theme to apply to Singularity apps. Must have a singularity/"
+"Name of the user theme to apply to Sinty apps. Must have a singularity/"
 "style.css inside a standard theme directory. Empty string means the built-in "
 "default theme."
 msgstr ""
@@ -1063,7 +1063,7 @@ msgid "Pick color from screen"
 msgstr ""
 
 #: src/components/sidebar/pages/desktop_page.vala:576
-msgid "Visual style for Singularity apps"
+msgid "Visual style for Sinty apps"
 msgstr ""
 
 #. Theme Fine Tuning expander
@@ -2125,7 +2125,7 @@ msgid "%a, %b %e  %H:%M"
 msgstr ""
 
 #: src/greeter/greeter_window.vala:26
-msgid "Singularity Greeter (Test Mode)"
+msgid "Sinty Greeter (Test Mode)"
 msgstr ""
 
 #: src/greeter/greeter_window.vala:98 src/lockscreen/lock_screen.vala:168

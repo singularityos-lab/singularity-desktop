@@ -3,7 +3,7 @@
  "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
-  <vendor>Singularity</vendor>
+  <vendor>Sinty</vendor>
   <action id="dev.sinty.fprint-driver">
     <description>Manage fingerprint reader drivers</description>
     <message>Authentication is required to install or remove a fingerprint reader driver</message>

@@ -412,8 +412,8 @@
     </key>
     <key name="singularity-theme" type="s">
       <default>''</default>
-      <summary>Singularity Theme</summary>
-      <description>Name of the user theme to apply to Singularity apps. Must have a singularity/style.css inside a standard theme directory. Empty string means the built-in default theme.</description>
+      <summary>Sinty Theme</summary>
+      <description>Name of the user theme to apply to Sinty apps. Must have a singularity/style.css inside a standard theme directory. Empty string means the built-in default theme.</description>
     </key>
     <key name="dynamic-workspaces" type="b">
       <default>true</default>
@@ -504,8 +504,8 @@
 
     <key name="auto-gtk-theming" type="b">
       <default>false</default>
-      <summary>Use the Singularity GTK theme for all apps</summary>
-      <description>When enabled, GTK apps use the Singularity theme (built from the same tokens as the shell) with the dark/light preference synced, and the manual GTK theme overrides are locked.</description>
+      <summary>Use the Sinty GTK theme for all apps</summary>
+      <description>When enabled, GTK apps use the Sinty theme (built from the same tokens as the shell) with the dark/light preference synced, and the manual GTK theme overrides are locked.</description>
     </key>
 
     <key name="settings-in-window" type="b">
@@ -562,13 +562,13 @@
     <key name="reduce-motion" type="b">
       <default>false</default>
       <summary>Reduce Motion</summary>
-      <description>Replace movement, scaling and bouncing with short fades across the desktop and Singularity apps.</description>
+      <description>Replace movement, scaling and bouncing with short fades across the desktop and Sinty apps.</description>
     </key>
     <key name="motion-duration-scale" type="d">
       <range min="0.1" max="10.0"/>
       <default>1.0</default>
       <summary>Animation Duration Multiplier</summary>
-      <description>Multiplies every Singularity animation duration. Values above 1 slow animations down for debugging.</description>
+      <description>Multiplies every Sinty animation duration. Values above 1 slow animations down for debugging.</description>
     </key>
     <key name="color-filter" type="s">
       <choices>

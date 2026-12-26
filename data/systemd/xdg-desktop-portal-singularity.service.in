@@ -1,5 +1,5 @@
 [Unit]
-Description=Singularity XDG Desktop Portal
+Description=Sinty XDG Desktop Portal
 PartOf=graphical-session.target
 After=graphical-session.target
 

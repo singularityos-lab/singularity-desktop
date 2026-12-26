@@ -1,4 +1,4 @@
-# Singularity Desktop Environment
+# Sinty Desktop Environment
 
 A Wayland desktop environment written in [Foundation](https://github.com/mirkobrombin/foundation-lang)
 on top of the labwc compositor. It provides the shell (panel, dock, overview,
@@ -20,9 +20,9 @@ sudo make install
 
 `make` fetches the submodules, prepares a container with the compiler and every
 build dependency, and leaves the result in `build/root`. `make install` copies it
-to the system; set `DESTDIR` to copy it elsewhere. Log out and choose Singularity
+to the system; set `DESTDIR` to copy it elsewhere. Log out and choose Sinty
 in the login screen. `sudo make install-greeter` replaces the login screen with
-the one of Singularity, which needs greetd.
+the one of Sinty, which needs greetd.
 
 The full build compiles more than sixty programs and takes several hours.
 `APPS` selects how many applications to build:
@@ -86,9 +86,9 @@ Some manufacturer plugins look for their support library at a fixed path under
 a system extension overlaid on `/usr` (`ExtensionDirectories=`), so read-only
 systems keep working.
 
-When a reader needs a manufacturer driver that Singularity knows about,
+When a reader needs a manufacturer driver that Sinty knows about,
 Settings > Users offers to install it. The driver is proprietary and is never
-shipped with Singularity: `singularity-fprint-driver` downloads it from the
+shipped with Sinty: `singularity-fprint-driver` downloads it from the
 manufacturer's or distribution's own URL, checks it against a pinned SHA-256,
 and only extracts the listed files. It accepts only the device IDs in its
 built-in catalog.
@@ -122,7 +122,7 @@ Every component has its own repository, included here as a submodule:
 are not part of the build.
 
 ## Use of Generative AI
-Some maintainers might use generative AI tools as assistants while working in Singularity Desktop, in the spirit of Open Source, I want to be transparent about how, specifically:
+Some maintainers might use generative AI tools as assistants while working in Sinty Desktop, in the spirit of Open Source, I want to be transparent about how, specifically:
 
 - Code comments and documentation
 - Boilerplate and repetitive code

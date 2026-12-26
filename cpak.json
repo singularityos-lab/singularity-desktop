@@ -1,8 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/Containerpak/cpak/v2/schema/manifest-v3.json",
   "manifest_version": "3.0",
-  "name": "Singularity Desktop",
-  "description": "The complete Singularity desktop session.",
+  "name": "Sinty Desktop",
+  "description": "The complete Sinty desktop session.",
   "version": "0.1.0",
   "image": "ghcr.io/singularityos-lab/singularity-desktop@sha256:f59857b9e1c3a89981dc83626fabc4f535a01cb54a0b02545024f747ec77d041",
   "binaries": [
@@ -14,8 +14,8 @@
   "sessions": [
     {
       "id": "dev.sinty.singularity",
-      "name": "Singularity Desktop",
-      "description": "Singularity Desktop Environment",
+      "name": "Sinty Desktop",
+      "description": "Sinty Desktop Environment",
       "kind": "desktop",
       "entrypoint": "/usr/bin/singularity-cpak-login",
       "override": {

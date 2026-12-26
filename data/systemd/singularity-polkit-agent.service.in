@@ -1,5 +1,5 @@
 [Unit]
-Description=Singularity Polkit Authentication Agent
+Description=Sinty Polkit Authentication Agent
 Documentation=man:singularity-polkit-agent(1)
 After=graphical-session-pre.target
 PartOf=graphical-session.target
