@@ -3,4 +3,7 @@
 [ -n "${WAYLAND_DISPLAY:-}" ] || unset WAYLAND_DISPLAY
 [ -n "${DISPLAY:-}" ] || unset DISPLAY
 
+unset GTK_USE_PORTAL GIO_USE_PORTALS GIO_USE_NETWORK_MONITOR
+export SINGULARITY_SPLASH_LOGO=/usr/share/icons/hicolor/scalable/apps/singularity-cpak.svg
+
 exec dbus-run-session -- /usr/bin/singularity-labwc-session "$@"
