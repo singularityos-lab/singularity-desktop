@@ -4,7 +4,7 @@
   "name": "Singularity Desktop",
   "description": "The complete Singularity desktop session.",
   "version": "0.1.0",
-  "image": "ghcr.io/singularityos-lab/singularity-desktop@sha256:c0e5f1cae921bc004d3b72e313b564ac736be87bc797e851d807ac8222eb5782",
+  "image": "ghcr.io/singularityos-lab/singularity-desktop@sha256:865119e26b005426a8741b290a0e3a35adfc24817836fecb9268eee522800473",
   "binaries": [
     "/usr/bin/singularity-cpak-session",
     "/usr/bin/singularity-labwc-session"
