@@ -30,4 +30,4 @@ if [ -n "${CPAK_DESKTOP_RUNTIME:-}" ]; then
     unset DBUS_SESSION_BUS_ADDRESS
 fi
 
-exec /opt/singularity/bin/singularity-labwc-session "$@"
+exec /usr/bin/singularity-labwc-session "$@"

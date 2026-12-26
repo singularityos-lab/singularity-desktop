@@ -6,14 +6,11 @@ on:
     tags: ['*']
     paths:
       - '.github/workflows/cpak-publish.yml'
-      - '.dockerignore'
       - 'Containerfile'
       - 'cpak.json'
       - 'cpak/**'
-      - 'data/**'
-      - 'meson.build'
-      - 'meson_options.txt'
-      - 'subprojects/**'
+  schedule:
+    - cron: '40 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,15 +23,15 @@ concurrency:
   group: publish-cpak-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  IMAGE: ghcr.io/singularityos-lab/singularity-desktop
+  PACKAGES: https://github.com/singularityos-lab/packaging/releases/download/deb/Packages
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          submodules: recursive
-
-      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
 
       - uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9
         with:
@@ -42,34 +39,53 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Look for new packages
+        id: packages
+        run: |
+          current="$(curl -fsSL "$PACKAGES" | sha256sum | cut -d' ' -f1)"
+          published="$(skopeo inspect "docker://$(jq -r .image cpak.json)" | jq -r '.Labels["dev.sinty.packages"] // ""')"
+          echo "digest=$current" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$current" = "$published" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
+        if: steps.packages.outputs.changed == 'true'
+
       - id: desktop-meta
+        if: steps.packages.outputs.changed == 'true'
         uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051
         with:
-          images: ghcr.io/singularityos-lab/singularity-desktop
+          images: ${{ env.IMAGE }}
           tags: |
             type=ref,event=branch
             type=ref,event=tag
             type=sha,prefix=sha-
+          labels: |
+            dev.sinty.packages=${{ steps.packages.outputs.digest }}
 
       - id: desktop
+        if: steps.packages.outputs.changed == 'true'
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8
         with:
           context: .
           file: Containerfile
-          target: desktop
           platforms: linux/amd64
           push: true
+          no-cache: true
           tags: ${{ steps.desktop-meta.outputs.tags }}
           labels: ${{ steps.desktop-meta.outputs.labels }}
-          cache-from: type=gha,scope=singularity-desktop
-          cache-to: type=gha,mode=max,scope=singularity-desktop
           provenance: mode=max
           sbom: true
 
       - name: Publish summary
+        if: steps.packages.outputs.changed == 'true'
         run: echo "ghcr.io/singularityos-lab/singularity-desktop@${{ steps.desktop.outputs.digest }}" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Pin published image
+        if: steps.packages.outputs.changed == 'true'
         env:
           IMAGE_DIGEST: ${{ steps.desktop.outputs.digest }}
         run: |
@@ -85,14 +101,17 @@ jobs:
           fi
 
       - uses: sigstore/cosign-installer@d7543c93d881b35a8faa02e8e3605f69b7a1ce62
+        if: steps.packages.outputs.changed == 'true'
 
       - name: Install cpak-sign
+        if: steps.packages.outputs.changed == 'true'
         run: |
-          curl -fsSLO https://github.com/Containerpak/cpak/releases/download/v2.10.16/cpak-sign-linux-amd64
-          echo 'ef28930705bdbdd04de4ef3724bd2b65f873cec5709964ce657a9b7f7e0a9a4d  cpak-sign-linux-amd64' | sha256sum -c -
+          curl -fsSLO https://github.com/Containerpak/cpak/releases/download/v2.14.23/cpak-sign-linux-amd64
+          echo 'c1e37c53a0811f261a8eced35e03b3ce6b0ebd421fc2f4bc9dc1f39d91aa75a2  cpak-sign-linux-amd64' | sha256sum -c -
           install -Dm755 cpak-sign-linux-amd64 /usr/local/bin/cpak-sign
 
       - name: Sign the package state
+        if: steps.packages.outputs.changed == 'true'
         env:
           CPAK_REGISTRY_USERNAME: ${{ github.actor }}
           CPAK_REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}

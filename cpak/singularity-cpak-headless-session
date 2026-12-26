@@ -11,4 +11,4 @@ unset WAYLAND_DISPLAY
 mkdir -p "$XDG_RUNTIME_DIR"
 chmod 0700 "$XDG_RUNTIME_DIR"
 
-exec /opt/singularity/bin/singularity-cpak-session
+exec /usr/bin/singularity-cpak-session

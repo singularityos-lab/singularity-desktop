@@ -6,15 +6,10 @@
   "version": "0.1.0",
   "image": "ghcr.io/singularityos-lab/singularity-desktop@sha256:c0e5f1cae921bc004d3b72e313b564ac736be87bc797e851d807ac8222eb5782",
   "binaries": [
-    "/opt/singularity/bin/singularity-cpak-session",
-    "/opt/singularity/bin/singularity-labwc-session"
+    "/usr/bin/singularity-cpak-session",
+    "/usr/bin/singularity-labwc-session"
   ],
-  "dependencies": [
-    {
-      "origin": "github.com/singularityos-lab/singularity-runtime",
-      "mode": "layer"
-    }
-  ],
+  "dependencies": [],
   "addons": [],
   "sessions": [
     {
@@ -22,7 +17,7 @@
       "name": "Singularity Desktop",
       "description": "Singularity Desktop Environment",
       "kind": "desktop",
-      "entrypoint": "/opt/singularity/bin/singularity-labwc-session",
+      "entrypoint": "/usr/bin/singularity-labwc-session",
       "override": {
         "displayX11": false,
         "socketWayland": false,
@@ -81,10 +76,7 @@
           }
         ],
         "env": [
-          "PATH=/opt/singularity/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-          "LD_LIBRARY_PATH=/opt/singularity/lib",
-          "XDG_DATA_DIRS=/opt/singularity/share:/usr/local/share:/usr/share",
-          "XDG_CONFIG_DIRS=/opt/singularity/etc/xdg:/etc/xdg"
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
         ],
         "network": true,
         "process": false,
@@ -155,10 +147,7 @@
       }
     ],
     "env": [
-      "PATH=/opt/singularity/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-      "LD_LIBRARY_PATH=/opt/singularity/lib",
-      "XDG_DATA_DIRS=/opt/singularity/share:/usr/local/share:/usr/share",
-      "XDG_CONFIG_DIRS=/opt/singularity/etc/xdg:/etc/xdg",
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
       "WLR_BACKENDS=wayland",
       "WLR_LIBINPUT_NO_DEVICES=1"
     ],
