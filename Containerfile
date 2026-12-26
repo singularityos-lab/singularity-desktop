@@ -19,7 +19,7 @@ RUN apt-get update \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /usr/share/man/* /tmp/* /var/tmp/*
 
-COPY cpak/singularity-cpak-session cpak/singularity-cpak-headless-session /usr/bin/
+COPY cpak/singularity-cpak-session cpak/singularity-cpak-headless-session cpak/singularity-cpak-login /usr/bin/
 COPY cpak/dev.sinty.leafs.desktop /usr/share/applications/dev.sinty.leafs.desktop
 
 LABEL org.opencontainers.image.source="https://github.com/singularityos-lab/singularity-desktop"

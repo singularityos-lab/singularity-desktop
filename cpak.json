@@ -7,7 +7,7 @@
   "image": "ghcr.io/singularityos-lab/singularity-desktop@sha256:865119e26b005426a8741b290a0e3a35adfc24817836fecb9268eee522800473",
   "binaries": [
     "/usr/bin/singularity-cpak-session",
-    "/usr/bin/singularity-labwc-session"
+    "/usr/bin/singularity-cpak-login"
   ],
   "dependencies": [],
   "addons": [],
@@ -17,7 +17,7 @@
       "name": "Singularity Desktop",
       "description": "Singularity Desktop Environment",
       "kind": "desktop",
-      "entrypoint": "/usr/bin/singularity-labwc-session",
+      "entrypoint": "/usr/bin/singularity-cpak-login",
       "override": {
         "displayX11": false,
         "socketWayland": false,

@@ -1,0 +1,6 @@
+#!/bin/sh
+
+[ -n "${WAYLAND_DISPLAY:-}" ] || unset WAYLAND_DISPLAY
+[ -n "${DISPLAY:-}" ] || unset DISPLAY
+
+exec dbus-run-session -- /usr/bin/singularity-labwc-session "$@"
