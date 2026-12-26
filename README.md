@@ -7,6 +7,17 @@ a first-party set of applications, all built with the
 [sit](https://github.com/singularityos-lab/sit) and
 [libsinty](https://github.com/singularityos-lab/libsinty) toolkits.
 
+## Install the packages
+
+```sh
+curl -fsSL https://singularityos-lab.github.io/packaging/install.sh | sudo sh
+```
+
+The script adds the signed repository for Arch Linux, Fedora, Nobara, openSUSE
+Tumbleweed, Solus, Ubuntu or Void Linux and installs `singularity-desktop`. The
+[packaging](https://github.com/singularityos-lab/packaging) repository also covers
+Vanilla OS.
+
 ## Build and install
 
 The build needs Git, Make and either podman or docker:
@@ -59,7 +70,8 @@ development packages listed in the
 | Keyring | libgcrypt, libsodium |
 | Some applications | LittleCMS, libarchive, SANE, FUSE 3, GnuTLS |
 
-The session uses systemd, NetworkManager, UPower, polkit and BlueZ over D-Bus.
+The session uses systemd or elogind, NetworkManager, UPower, polkit and BlueZ over
+D-Bus.
 Qt applications follow the desktop colors through the settings portal when the Qt
 `xdgdesktopportal` platform theme is installed.
 
@@ -118,8 +130,7 @@ Every component has its own repository, included here as a submodule:
 - Build and packages: `subprojects/packaging`
 - Applications: the other `subprojects/singularity-*` repositories
 
-`singularity-gestures`, `singularity-widgets` and `singularity-media-plugins`
-are not part of the build.
+`singularity-widgets` is not part of the build.
 
 ## Use of Generative AI
 Some maintainers might use generative AI tools as assistants while working in Sinty Desktop, in the spirit of Open Source, I want to be transparent about how, specifically:
