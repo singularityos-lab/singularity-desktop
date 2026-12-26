@@ -5,7 +5,7 @@ ARG PACKAGES=https://singularityos-lab.github.io/packaging
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \
-    && curl -fsSL "$PACKAGES/install.sh" | sh \
+    && curl -fsSL "$PACKAGES/install.sh" | SINTY_ACCEPT_RC=1 sh \
     && apt-get install -y --no-install-recommends \
       dbus-user-session \
       fonts-noto-core \
