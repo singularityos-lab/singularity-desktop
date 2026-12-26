@@ -6,7 +6,7 @@ After=graphical-session.target
 [Service]
 Type=dbus
 BusName=org.freedesktop.impl.portal.desktop.singularity
-ExecStart=@BINDIR@/xdg-desktop-portal-singularity
+ExecStart=@LIBEXECDIR@/xdg-desktop-portal-singularity
 Restart=on-failure
 RestartSec=2
 

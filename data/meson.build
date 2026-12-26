@@ -13,6 +13,12 @@ foreach unit : ['singularity-polkit-agent.service', 'xdg-desktop-portal-singular
     install_dir: get_option('prefix') / 'lib' / 'systemd' / 'user'
   )
 endforeach
+configure_file(
+  input: 'dbus/org.freedesktop.impl.portal.desktop.singularity.service.in',
+  output: 'org.freedesktop.impl.portal.desktop.singularity.service',
+  configuration: unit_conf,
+  install_dir: get_option('datadir') / 'dbus-1' / 'services'
+)
 install_data(
   'singularity.portal',
   install_dir: get_option('datadir') / 'xdg-desktop-portal' / 'portals'
