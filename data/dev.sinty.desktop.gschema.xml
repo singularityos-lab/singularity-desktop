@@ -300,7 +300,7 @@
       <description>How strongly the edge of liquid glass bends the backdrop.</description>
     </key>
     <key name="wallpaper-lighting" type="b">
-      <default>true</default>
+      <default>false</default>
       <summary>Light windows from the wallpaper</summary>
       <description>Whether window shadows and edges follow the light of the wallpaper</description>
     </key>
