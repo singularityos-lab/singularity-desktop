@@ -74,11 +74,11 @@ body:
   - type: dropdown
     id: session
     attributes:
-      label: How are you running Singularity?
-      description: Most "nothing works" reports come from running the apps outside the Singularity session. Many features (screenshots, layer-shell surfaces, X11 apps) only work inside it.
+      label: How are you running Sinty Desktop?
+      description: Most "nothing works" reports come from running the apps outside the Sinty Desktop session. Many features (screenshots, layer-shell surfaces, X11 apps) only work inside it.
       options:
-        - Inside the Singularity session, logged in through the greeter
-        - Inside the Singularity session, started with singularity-labwc-session from a TTY
+        - Inside the Sinty Desktop session, logged in through the greeter
+        - Inside the Sinty Desktop session, started with singularity-labwc-session from a TTY
         - Under another desktop environment
         - Not sure
     validations:
@@ -95,8 +95,9 @@ body:
     attributes:
       label: How did you install it?
       options:
+        - With the install script or the packages of my distribution
+        - With cpak
         - Built from source
-        - OS image
         - Other
     validations:
       required: true
@@ -119,7 +120,7 @@ body:
       description: |
         Paste the session logs. They live in `~/.local/state/singularity/`:
         `singularity-desktop.log` (shell), `session.log` (session launcher) and `polkit.log`, each
-        with a `.1` copy of the previous session. From a TTY: `cat ~/.local/state/singularity/desktop.log`.
+        with a `.1` copy of the previous session. From a TTY: `cat ~/.local/state/singularity/singularity-desktop.log`.
 
         These can contain window titles, file paths and network or account names, so
         review them and redact anything you would rather not share. If you truly have

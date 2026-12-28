@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Sinty OS
+    url: https://github.com/singularityos-lab/os/issues/new/choose
+    about: For the complete system installed from its own image. This repository is about the desktop on other distributions.
   - name: Discord community
     url: https://discord.gg/Bj638UXffN
     about: Questions, help, and chat. The fastest way to get unstuck.
