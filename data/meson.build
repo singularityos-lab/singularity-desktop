@@ -39,3 +39,12 @@ install_data(
   'accountsservice/com.singularity.Desktop.xml',
   install_dir: get_option('datadir') / 'accountsservice' / 'interfaces'
 )
+
+releases = meson.project_source_root() / 'releases'
+latest = run_command('sh', '-c', 'ls "$1" | grep "[.]json$" | sort -V | tail -n 1', 'latest', releases,
+  check: true).stdout().strip()
+install_data(
+  releases / latest,
+  rename: 'release.json',
+  install_dir: get_option('datadir') / 'singularity-desktop'
+)

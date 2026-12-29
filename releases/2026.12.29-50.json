@@ -1,0 +1,31 @@
+{
+  "version": "2026.12.29-50",
+  "date": "2026-12-29",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Dock",
+      "text": "The icon of a paused app is grey and shakes for a moment every eight seconds, so an app paused behind another window is noticed."
+    },
+    {
+      "kind": "added",
+      "area": "Windows",
+      "text": "The picture of a paused app has a button to close it next to the one that resumes it."
+    },
+    {
+      "kind": "added",
+      "area": "Windows",
+      "text": "If memory is still full and a paused app cannot close, a dialog offers Force Quit and says that unsaved work is lost."
+    },
+    {
+      "kind": "fixed",
+      "area": "Windows",
+      "text": "A paused app closes from the overview, the dock and the button on its picture. The request was lost while the app was paused."
+    },
+    {
+      "kind": "fixed",
+      "area": "Session",
+      "text": "\"Reopen your windows?\" shows the icon of every app. On slow computers it opened before the list of apps was ready and showed placeholders."
+    }
+  ]
+}

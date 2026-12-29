@@ -1,0 +1,16 @@
+{
+  "version": "2026.12.51",
+  "date": "2026-12-29",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Releases",
+      "text": "Every release of the desktop has a version number that grows by one, and a full changelog on sinty.dev/desktop/releases."
+    },
+    {
+      "kind": "fixed",
+      "area": "Settings",
+      "text": "The System page and the system report show the version of the desktop that is installed. They always said 0.1.6."
+    }
+  ]
+}
