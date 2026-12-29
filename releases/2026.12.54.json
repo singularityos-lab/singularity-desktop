@@ -1,0 +1,31 @@
+{
+  "version": "2026.12.54",
+  "date": "2026-12-29",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "Dock",
+      "text": "A dock that hides by itself no longer shows a strip at the edge of the screen when an app opens or closes while it is hidden."
+    },
+    {
+      "kind": "fixed",
+      "area": "Run dialog",
+      "text": "Opening a desktop session in a window no longer needs Bash to be installed."
+    },
+    {
+      "kind": "fixed",
+      "area": "Music",
+      "text": "Stopping Spotify playback also cancels the sign-in page that was about to open."
+    },
+    {
+      "kind": "improved",
+      "area": "Network",
+      "text": "A shared connection is called Sinty Hotspot or Sinty Wired Sharing. One made by an earlier version is replaced the next time you turn sharing on."
+    },
+    {
+      "kind": "improved",
+      "area": "Apps",
+      "text": "The browser, Music, Videos, Edit and shared folders introduce themselves to servers and other devices as Sinty. PDF files name the Sinty Toolkit as their producer."
+    }
+  ]
+}
