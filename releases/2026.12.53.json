@@ -1,0 +1,26 @@
+{
+  "version": "2026.12.53",
+  "date": "2026-12-29",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "Displays",
+      "text": "A display connected while the desktop is starting, or while it is still handling another change, always appears in Settings. It could go missing, and leave the resolution, scale and orientation menus empty."
+    },
+    {
+      "kind": "fixed",
+      "area": "Displays",
+      "text": "The variable refresh rate setting shows what the display is really doing. Its state never reached Settings."
+    },
+    {
+      "kind": "improved",
+      "area": "Displays",
+      "text": "When no display is reported, Settings says so instead of showing controls that do nothing."
+    },
+    {
+      "kind": "improved",
+      "area": "Apps",
+      "text": "The files that Photos, Draw, Vector, Publish, Write, Formula, Spreadsheet, Slides, Notes, Database, Scanner and Reader export name Sinty as the app that made them."
+    }
+  ]
+}
