@@ -4,6 +4,11 @@
   "changes": [
     {
       "kind": "fixed",
+      "area": "Dock",
+      "text": "With a dock that hides by itself and a blurred or glass background, a blurred strip stayed at the bottom of the screen after leaving full screen, for example after a video in Firefox."
+    },
+    {
+      "kind": "fixed",
       "area": "Displays",
       "text": "A display connected while the desktop is starting, or while it is still handling another change, always appears in Settings. It could go missing, and leave the resolution, scale and orientation menus empty."
     },
