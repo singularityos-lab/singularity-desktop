@@ -1,0 +1,11 @@
+{
+  "version": "2026.12.26-32",
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Packages",
+      "text": "The installer says that the desktop is a release candidate and asks before it goes on."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "version": "2026.12.27-34",
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Displays",
+      "text": "ICC color profiles apply to the whole screen."
+    },
+    {
+      "kind": "added",
+      "area": "Permissions",
+      "text": "The apps that use the camera and the microphone are listed."
+    },
+    {
+      "kind": "added",
+      "area": "Watch",
+      "text": "Watch faces can come from other packages."
+    },
+    {
+      "kind": "improved",
+      "area": "Search",
+      "text": "The Settings index is built in small steps, and apps that are already running answer first."
+    },
+    {
+      "kind": "improved",
+      "area": "Drawing",
+      "text": "Only the part of a window that changed is drawn, and opening a panel leaves the other windows alone."
+    },
+    {
+      "kind": "fixed",
+      "area": "Files",
+      "text": "The file chooser that apps ask for opens and answers."
+    },
+    {
+      "kind": "fixed",
+      "area": "Shell",
+      "text": "The desktop stays responsive while plugins and cameras are read."
+    },
+    {
+      "kind": "fixed",
+      "area": "Displays",
+      "text": "A screen without a gamma table is dimmed instead of freezing."
+    },
+    {
+      "kind": "fixed",
+      "area": "Windows",
+      "text": "Windows opened before a screen was ready are placed correctly."
+    },
+    {
+      "kind": "fixed",
+      "area": "Login",
+      "text": "The reason of a failed sign-in stays on the screen."
+    },
+    {
+      "kind": "fixed",
+      "area": "Session",
+      "text": "On a slow computer the compositor has three minutes to start."
+    },
+    {
+      "kind": "fixed",
+      "area": "Nearby",
+      "text": "A second copy of the service leaves when one already runs."
+    },
+    {
+      "kind": "fixed",
+      "area": "Windows",
+      "text": "The shadow of the snap picker stays inside its window."
+    }
+  ]
+}

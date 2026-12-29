@@ -1,0 +1,36 @@
+{
+  "version": "2026.12.26-20",
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Photos",
+      "text": "Two or more people can edit photos together."
+    },
+    {
+      "kind": "added",
+      "area": "Photos",
+      "text": "The effects, fills and mixes of PSD layers are drawn."
+    },
+    {
+      "kind": "fixed",
+      "area": "About",
+      "text": "The logo is found under the names each distribution uses."
+    },
+    {
+      "kind": "fixed",
+      "area": "Notes",
+      "text": "Handwriting is recognised from the drawn ink."
+    },
+    {
+      "kind": "fixed",
+      "area": "Media plugins",
+      "text": "The sound pipe of Spotify is created at the path it is given."
+    },
+    {
+      "kind": "fixed",
+      "area": "Text",
+      "text": "Characters are placed and lines are justified correctly."
+    }
+  ]
+}

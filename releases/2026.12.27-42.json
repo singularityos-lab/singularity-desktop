@@ -1,0 +1,11 @@
+{
+  "version": "2026.12.27-42",
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "Graphics",
+      "text": "The desktop draws on graphics cards whose driver stops at Vulkan 1.2, such as older Intel ones. They fell back to the processor."
+    }
+  ]
+}

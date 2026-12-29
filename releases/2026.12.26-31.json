@@ -1,0 +1,41 @@
+{
+  "version": "2026.12.26-31",
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Name",
+      "text": "The desktop is called Sinty Desktop."
+    },
+    {
+      "kind": "added",
+      "area": "Plugins",
+      "text": "Apps and packages can add plugins and widgets to the shell. Safe Mode keeps them out."
+    },
+    {
+      "kind": "fixed",
+      "area": "Plugins",
+      "text": "Modules built for another version of the toolkit are refused instead of crashing."
+    },
+    {
+      "kind": "fixed",
+      "area": "cpak",
+      "text": "The session starts with its own bus and portal, with and without systemd."
+    },
+    {
+      "kind": "fixed",
+      "area": "Draw, Publish, Spreadsheet, Database, Keyframe and Montage",
+      "text": "Memory is freed when windows and panels close."
+    },
+    {
+      "kind": "fixed",
+      "area": "Notes",
+      "text": "Notes with empty fields open without a crash."
+    },
+    {
+      "kind": "fixed",
+      "area": "Tour",
+      "text": "The tour names the system it runs on."
+    }
+  ]
+}

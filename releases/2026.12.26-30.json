@@ -1,0 +1,31 @@
+{
+  "version": "2026.12.26-30",
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "About",
+      "text": "Inside a cpak it shows the cpak logo and the system of the host."
+    },
+    {
+      "kind": "improved",
+      "area": "Atelier",
+      "text": "Only the parts of the body that are needed are measured."
+    },
+    {
+      "kind": "fixed",
+      "area": "Portal",
+      "text": "The service files start the desktop portal on distributions with systemd."
+    },
+    {
+      "kind": "fixed",
+      "area": "Nearby and Reader",
+      "text": "An empty text and a closed document no longer stop them."
+    },
+    {
+      "kind": "fixed",
+      "area": "Session",
+      "text": "An empty display variable is not taken for a display."
+    }
+  ]
+}

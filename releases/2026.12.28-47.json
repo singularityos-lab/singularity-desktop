@@ -1,0 +1,71 @@
+{
+  "version": "2026.12.28-47",
+  "date": "2026-12-28",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "App Installer",
+      "text": "AppImages started by a script run in the Linux shell of Sinty OS."
+    },
+    {
+      "kind": "improved",
+      "area": "Shell",
+      "text": "Opening twenty notifications takes 10 MB of memory instead of 500, and the notifications of a stack are built when it opens."
+    },
+    {
+      "kind": "improved",
+      "area": "Photos",
+      "text": "Pictures are decoded in turns, and the ones scrolled past are dropped."
+    },
+    {
+      "kind": "improved",
+      "area": "Shell",
+      "text": "XWayland and its settings start only with the first X11 app."
+    },
+    {
+      "kind": "improved",
+      "area": "Animations",
+      "text": "Panels stop drawing as soon as their movement can no longer be seen."
+    },
+    {
+      "kind": "improved",
+      "area": "Emoji",
+      "text": "The emoji chooser is filled when it is first opened."
+    },
+    {
+      "kind": "fixed",
+      "area": "Shell",
+      "text": "Menus, lists and widgets are given back when they are replaced. The shell could grow past 1 GB in a day."
+    },
+    {
+      "kind": "fixed",
+      "area": "Text and icons",
+      "text": "Sharp at fractional scales and on high density screens."
+    },
+    {
+      "kind": "fixed",
+      "area": "Menus",
+      "text": "Context menus open beside the pointer instead of under it, and icons are visible in light menus."
+    },
+    {
+      "kind": "fixed",
+      "area": "Settings",
+      "text": "The close button of the Settings window works."
+    },
+    {
+      "kind": "fixed",
+      "area": "App Installer",
+      "text": "When an install is refused it names the missing packages."
+    },
+    {
+      "kind": "fixed",
+      "area": "Notifications",
+      "text": "A three digit count fits in its stack."
+    },
+    {
+      "kind": "fixed",
+      "area": "Apps",
+      "text": "Sixteen apps give back the widgets that a refreshed list replaces."
+    }
+  ]
+}

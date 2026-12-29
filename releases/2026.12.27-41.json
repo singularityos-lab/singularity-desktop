@@ -1,0 +1,41 @@
+{
+  "version": "2026.12.27-41",
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Shell",
+      "text": "A notice says when the graphics card is not drawing the desktop."
+    },
+    {
+      "kind": "improved",
+      "area": "Graphics",
+      "text": "A real graphics card is always chosen before the processor."
+    },
+    {
+      "kind": "improved",
+      "area": "Search",
+      "text": "Typing no longer waits for the Settings pages."
+    },
+    {
+      "kind": "fixed",
+      "area": "Packages",
+      "text": "Arch, Void and openSUSE install the Vulkan drivers of every graphics card."
+    },
+    {
+      "kind": "fixed",
+      "area": "Windows",
+      "text": "The memory of every window preview is freed."
+    },
+    {
+      "kind": "fixed",
+      "area": "Notifications",
+      "text": "The processor warning comes after five full minutes of load, and needless wakeups are gone."
+    },
+    {
+      "kind": "fixed",
+      "area": "Settings",
+      "text": "Opening a row scrolls to what it shows."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "version": "2026.12.28-49",
+  "date": "2026-12-28",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Appearance",
+      "text": "Changing transparency, tint or theme costs between a third and a half less processor time in the shell."
+    },
+    {
+      "kind": "improved",
+      "area": "Appearance",
+      "text": "Switching between light and dark keeps the loaded icon folders instead of reading them again."
+    },
+    {
+      "kind": "fixed",
+      "area": "Settings",
+      "text": "Opening and closing pages no longer grows the memory of the shell."
+    },
+    {
+      "kind": "fixed",
+      "area": "Machines, Notes, Podcasts, Printers, Usage and Voice",
+      "text": "Lists free their rows when they are rebuilt."
+    }
+  ]
+}

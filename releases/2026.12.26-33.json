@@ -1,0 +1,11 @@
+{
+  "version": "2026.12.26-33",
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "Windows",
+      "text": "Apps no longer close when the pointer reaches the maximize button."
+    }
+  ]
+}

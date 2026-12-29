@@ -1,0 +1,36 @@
+{
+  "version": "2026.12.26-17",
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Packages",
+      "text": "The shell plugins and the online media libraries have their own packages."
+    },
+    {
+      "kind": "added",
+      "area": "Vector",
+      "text": "SVG view boxes, patterns, symbols, masks and clips are read."
+    },
+    {
+      "kind": "improved",
+      "area": "News, Scanner, Slides, Usage and Wave",
+      "text": "Rows, menus and pictures that are no longer shown are freed."
+    },
+    {
+      "kind": "fixed",
+      "area": "News",
+      "text": "A saved article is undone when one of its pictures cannot be written."
+    },
+    {
+      "kind": "fixed",
+      "area": "Notes",
+      "text": "A file that cannot be read counts as missing in sync, locks and history."
+    },
+    {
+      "kind": "fixed",
+      "area": "Smart home",
+      "text": "A refused change is explained in words."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "2026.12.26-26",
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Void Linux",
+      "text": "First packages."
+    },
+    {
+      "kind": "fixed",
+      "area": "Vanilla OS",
+      "text": "The first setup runs before the login screen."
+    }
+  ]
+}

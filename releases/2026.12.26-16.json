@@ -1,0 +1,56 @@
+{
+  "version": "2026.12.26-16",
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Vanilla OS",
+      "text": "An image with the desktop is published."
+    },
+    {
+      "kind": "added",
+      "area": "Collaboration",
+      "text": "Atelier, Keyframe, Montage, Vector and Wave files can be edited together with other people."
+    },
+    {
+      "kind": "added",
+      "area": "Photos",
+      "text": "More PSD files open, with their adjustments and groups. The curves of a layer match Photoshop."
+    },
+    {
+      "kind": "added",
+      "area": "Keyring",
+      "text": "The keyring service can live beside another one."
+    },
+    {
+      "kind": "improved",
+      "area": "Write, Publish, Formula, Notes, Draw, Database and Keyframe",
+      "text": "Long files and formulas are read without copying them at every step."
+    },
+    {
+      "kind": "fixed",
+      "area": "Wave",
+      "text": "Missing sounds come back, and a project keeps the clips whose sound is missing."
+    },
+    {
+      "kind": "fixed",
+      "area": "Atelier",
+      "text": "Damaged glTF files are refused instead of crashing."
+    },
+    {
+      "kind": "fixed",
+      "area": "Authentication",
+      "text": "Password requests work in every session of a user."
+    },
+    {
+      "kind": "fixed",
+      "area": "Packages",
+      "text": "On Debian our login screen is used. The one of Solus is left alone."
+    },
+    {
+      "kind": "fixed",
+      "area": "openSUSE",
+      "text": "zypper finds the packages."
+    }
+  ]
+}

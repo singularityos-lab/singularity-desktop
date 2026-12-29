@@ -1,0 +1,11 @@
+{
+  "version": "2026.12.25-11",
+  "date": "2026-12-25",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Packages",
+      "text": "First release of Sinty Desktop as packages, for Debian and Ubuntu, Fedora, openSUSE, Arch Linux and Solus. The whole desktop installs with one package, singularity-desktop, and each app has its own."
+    }
+  ]
+}

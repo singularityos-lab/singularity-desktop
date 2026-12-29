@@ -1,0 +1,31 @@
+{
+  "version": "2026.12.27-43",
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Drawing",
+      "text": "Only the text that changed is drawn again, which lowers the processor time of terminals and of the idle desktop."
+    },
+    {
+      "kind": "improved",
+      "area": "Appearance",
+      "text": "The wallpaper light on windows is off by default."
+    },
+    {
+      "kind": "fixed",
+      "area": "Lists",
+      "text": "The pinned header of a list no longer covers the next one."
+    },
+    {
+      "kind": "fixed",
+      "area": "Database",
+      "text": "The connection closes when a sign-in fails."
+    },
+    {
+      "kind": "fixed",
+      "area": "Shell",
+      "text": "Reports and tools call the desktop Sinty."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": "2026.12.25-13",
+  "date": "2026-12-25",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Packages",
+      "text": "The libraries that a distribution already has are used instead of carrying copies."
+    }
+  ]
+}

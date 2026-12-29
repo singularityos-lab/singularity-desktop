@@ -1,0 +1,26 @@
+{
+  "version": "2026.12.26-18",
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Vector",
+      "text": "PDF and Illustrator files keep their color spaces, functions and hidden layers."
+    },
+    {
+      "kind": "added",
+      "area": "Printing",
+      "text": "A print profile is installed for the apps that work in CMYK."
+    },
+    {
+      "kind": "fixed",
+      "area": "Vector",
+      "text": "Lab colors behind an ICC profile are read."
+    },
+    {
+      "kind": "fixed",
+      "area": "Publish",
+      "text": "A loop that is left before it starts ends correctly."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": "2026.12.26-27",
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Void Linux",
+      "text": "The device name, the clock and the language can be set from Settings."
+    },
+    {
+      "kind": "fixed",
+      "area": "Search",
+      "text": "The first result opens only once the Settings entries are ready."
+    },
+    {
+      "kind": "fixed",
+      "area": "Edit",
+      "text": "Closed documents are released."
+    },
+    {
+      "kind": "fixed",
+      "area": "Reader and PDF",
+      "text": "The boxes of form fields and signatures are read correctly."
+    },
+    {
+      "kind": "fixed",
+      "area": "Sharing",
+      "text": "File sharing starts only in a Sinty session."
+    },
+    {
+      "kind": "fixed",
+      "area": "Apps",
+      "text": "Eight apps no longer stop on an empty text."
+    }
+  ]
+}

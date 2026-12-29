@@ -1,0 +1,36 @@
+{
+  "version": "2026.12.28-46",
+  "date": "2026-12-28",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Files",
+      "text": "File choosers show only the kinds of file an app asks for."
+    },
+    {
+      "kind": "improved",
+      "area": "Files",
+      "text": "Only the rows of the view on screen are built, and thumbnails are made a few at a time."
+    },
+    {
+      "kind": "fixed",
+      "area": "Files",
+      "text": "Files open again with a double click."
+    },
+    {
+      "kind": "fixed",
+      "area": "App Installer",
+      "text": "It opens the file you pick and has its window buttons."
+    },
+    {
+      "kind": "fixed",
+      "area": "Music",
+      "text": "The music folder you choose is used."
+    },
+    {
+      "kind": "fixed",
+      "area": "Search",
+      "text": "An app found by its whole name comes before the settings."
+    }
+  ]
+}

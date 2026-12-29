@@ -1,0 +1,11 @@
+{
+  "version": "2026.12.27-44",
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Shell",
+      "text": "Settings are looked up one at a time in dconf instead of reading the whole database, which caused processor spikes outside Sinty OS."
+    }
+  ]
+}

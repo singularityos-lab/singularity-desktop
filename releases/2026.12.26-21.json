@@ -1,0 +1,51 @@
+{
+  "version": "2026.12.26-21",
+  "date": "2026-12-26",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Photos",
+      "text": "Pictures with 16 bits per channel are read and saved without losing any of them."
+    },
+    {
+      "kind": "added",
+      "area": "Icons",
+      "text": "The symbolic icons that came from the theme of the distribution are drawn by us."
+    },
+    {
+      "kind": "fixed",
+      "area": "About",
+      "text": "The logo of the distribution is always installed."
+    },
+    {
+      "kind": "fixed",
+      "area": "Firewall",
+      "text": "Opening its page no longer asks for a password."
+    },
+    {
+      "kind": "fixed",
+      "area": "Search",
+      "text": "The rows of Settings are found right after the first login."
+    },
+    {
+      "kind": "fixed",
+      "area": "PDF",
+      "text": "Forms that contain other forms are drawn."
+    },
+    {
+      "kind": "fixed",
+      "area": "Slides",
+      "text": "Every pixel of an animated GIF is written."
+    },
+    {
+      "kind": "fixed",
+      "area": "Keyframe and Montage",
+      "text": "Projects and export queues are released when they close."
+    },
+    {
+      "kind": "fixed",
+      "area": "Apps",
+      "text": "Sixteen apps and libraries accept a callback that is reached again while it runs."
+    }
+  ]
+}

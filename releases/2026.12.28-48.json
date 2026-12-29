@@ -1,0 +1,66 @@
+{
+  "version": "2026.12.28-48",
+  "date": "2026-12-28",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Liquid glass",
+      "text": "A wide lens, light on both sides and a blur that follows the size of the surface."
+    },
+    {
+      "kind": "added",
+      "area": "Shell",
+      "text": "A notification says when an app was paused because memory ran out."
+    },
+    {
+      "kind": "improved",
+      "area": "Shell",
+      "text": "Settings are written without waiting for the disk, and the list of apps is kept instead of being read again."
+    },
+    {
+      "kind": "improved",
+      "area": "Files",
+      "text": "A folder is listed in one go. The last folder is saved a moment later instead of at every click."
+    },
+    {
+      "kind": "improved",
+      "area": "Search",
+      "text": "Results arrive in stages, so typing stays responsive."
+    },
+    {
+      "kind": "improved",
+      "area": "Assistant",
+      "text": "The orb rests when nothing is happening instead of drawing every frame."
+    },
+    {
+      "kind": "improved",
+      "area": "Draw, Publish and Slides",
+      "text": "The window opens first and the template previews are drawn after it."
+    },
+    {
+      "kind": "fixed",
+      "area": "Shell",
+      "text": "Moving the pointer over the maximize button while its panel closes no longer crashes the desktop."
+    },
+    {
+      "kind": "fixed",
+      "area": "Battery",
+      "text": "Remaining times that cannot be true, such as 188 hours, are not shown."
+    },
+    {
+      "kind": "fixed",
+      "area": "Session",
+      "text": "On a busy computer the shell gets more time to answer before it is restarted."
+    },
+    {
+      "kind": "fixed",
+      "area": "Sharing",
+      "text": "Shared folders carry the name Sinty."
+    },
+    {
+      "kind": "fixed",
+      "area": "Store",
+      "text": "The official apps name Sinty as their developer."
+    }
+  ]
+}

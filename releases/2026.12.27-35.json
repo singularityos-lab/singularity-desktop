@@ -1,0 +1,31 @@
+{
+  "version": "2026.12.27-35",
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Files",
+      "text": "An account picture is decoded once for a whole list."
+    },
+    {
+      "kind": "fixed",
+      "area": "Launcher",
+      "text": "App names and the top bar are readable on a light theme."
+    },
+    {
+      "kind": "fixed",
+      "area": "Lettere",
+      "text": "Mail arrives over IMAP and POP3, and closed connections are let go."
+    },
+    {
+      "kind": "fixed",
+      "area": "Displays",
+      "text": "A color profile leaves the screen as soon as it is removed."
+    },
+    {
+      "kind": "fixed",
+      "area": "Spreadsheet",
+      "text": "LET frees its names once it has its value."
+    }
+  ]
+}

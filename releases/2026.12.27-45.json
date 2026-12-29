@@ -1,0 +1,21 @@
+{
+  "version": "2026.12.27-45",
+  "date": "2026-12-27",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Machines",
+      "text": "A virtual machine gets a network card when it asks for one."
+    },
+    {
+      "kind": "fixed",
+      "area": "Search",
+      "text": "About and the network pages are found even before Settings has been read."
+    },
+    {
+      "kind": "fixed",
+      "area": "Updates",
+      "text": "The Updates page follows a download that is already running instead of saying that it failed."
+    }
+  ]
+}
