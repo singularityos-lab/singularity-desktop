@@ -1,0 +1,51 @@
+{
+  "version": "2026.12.52",
+  "date": "2026-12-29",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Edit",
+      "text": "A preview of the HTML file you are editing opens next to it and follows what you type. Open it with the Preview button at the top of the window."
+    },
+    {
+      "kind": "fixed",
+      "area": "Edit",
+      "text": "HTML, XML and SVG tags, CSS classes, headings and links are coloured with the default colour scheme. They looked like plain text."
+    },
+    {
+      "kind": "added",
+      "area": "Login screen",
+      "text": "Sinty Desktop has its logo in the session list of the login screen that Solus and Linux Mint use."
+    },
+    {
+      "kind": "fixed",
+      "area": "Launcher",
+      "text": "Pressing Enter right after typing opens what you typed. It used to open a result of the first letters, so typing \"leafs\" quickly could open another app."
+    },
+    {
+      "kind": "fixed",
+      "area": "Plugins",
+      "text": "The log no longer reports the PDF thumbnails plugin as broken at every start. It belongs to Files, where it works."
+    },
+    {
+      "kind": "fixed",
+      "area": "Accounts",
+      "text": "The page shown after you cancel a sign-in says that nothing was signed in. It used to say that you were signed in."
+    },
+    {
+      "kind": "fixed",
+      "area": "Accounts",
+      "text": "The accounts service frees the memory of every sign-in when it ends."
+    },
+    {
+      "kind": "improved",
+      "area": "Tour",
+      "text": "The tour calls the desktop by its name, Sinty Desktop, and Sinty OS when it runs there."
+    },
+    {
+      "kind": "removed",
+      "area": "Store",
+      "text": "The Store no longer offers app plugins written for the apps of before December 2026, which cannot run in the current ones."
+    }
+  ]
+}
