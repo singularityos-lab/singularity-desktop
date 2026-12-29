@@ -1,0 +1,31 @@
+{
+  "version": "2026.12.55",
+  "date": "2026-12-29",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "Keyboard",
+      "text": "Adding a keyboard layout no longer restarts the desktop. The new layout joins the ones in use instead of replacing them."
+    },
+    {
+      "kind": "added",
+      "area": "Keyboard",
+      "text": "With two or more layouts, Ctrl+Space and the panel move from one to the next. The shortcut can be changed in Settings, Keyboard."
+    },
+    {
+      "kind": "fixed",
+      "area": "Settings",
+      "text": "Changing the permissions of an app, editing a fan curve and adding a wallpaper from an online source no longer restart the desktop."
+    },
+    {
+      "kind": "fixed",
+      "area": "Displays",
+      "text": "The numbers that identify the displays go away when you move to another window."
+    },
+    {
+      "kind": "fixed",
+      "area": "Windows",
+      "text": "A window that is already open comes to the front when you open it again, for example Settings from the launcher search."
+    }
+  ]
+}
