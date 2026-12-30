@@ -1,0 +1,26 @@
+{
+  "version": "2026.12.57",
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Dock",
+      "text": "The Overview button can move from the panel to the dock and back. Choose Customize in Settings, Desktop, then drag it by its handle."
+    },
+    {
+      "kind": "added",
+      "area": "Panel",
+      "text": "Items can be taken off the panel. While you customize the layout, drag an item to the middle of the screen. The plus button puts it back."
+    },
+    {
+      "kind": "fixed",
+      "area": "Dock",
+      "text": "Dropping a panel item on the dock no longer adds a broken entry to the pinned apps."
+    },
+    {
+      "kind": "improved",
+      "area": "Performance",
+      "text": "Programs of the desktop no longer wake the processor four times a second while they wait for messages from the system."
+    }
+  ]
+}

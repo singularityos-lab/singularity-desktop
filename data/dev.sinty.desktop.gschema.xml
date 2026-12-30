@@ -72,6 +72,14 @@
       <default>['system', 'notifications', 'clock']</default>
       <summary>Items in the right panel section</summary>
     </key>
+    <key name="panel-layout-hidden" type="as">
+      <default>[]</default>
+      <summary>Items taken off the panel</summary>
+    </key>
+    <key name="dock-layout-extra" type="as">
+      <default>[]</default>
+      <summary>Panel items shown in the dock</summary>
+    </key>
     <key name="dock-layout-left" type="as">
       <default>['overview']</default>
       <summary>Items in the left dock section</summary>
