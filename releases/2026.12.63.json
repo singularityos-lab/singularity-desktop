@@ -1,0 +1,21 @@
+{
+  "version": "2026.12.63",
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Settings",
+      "text": "The search in Settings, in the launcher and in the Run dialog also knows other common names. \"Dark mode\" finds Theme, \"taskbar\" finds Dock, \"blue light\" finds Night Light and \"microphone\" finds Input. It covers 40 settings, in English, Italian and Spanish."
+    },
+    {
+      "kind": "added",
+      "area": "Languages",
+      "text": "Wave and Montage speak Italian and Spanish."
+    },
+    {
+      "kind": "fixed",
+      "area": "Search",
+      "text": "When you start typing in Settings, in the Store or in the list of apps that can open a file, the search box now takes the focus. Before, a space went to the button or switch that was selected and pressed it, instead of separating two words."
+    }
+  ]
+}
