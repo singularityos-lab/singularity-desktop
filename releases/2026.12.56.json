@@ -4,6 +4,11 @@
   "changes": [
     {
       "kind": "fixed",
+      "area": "Authentication",
+      "text": "The window that asks for a password ends when it closes. Until now it stayed hidden and used almost a full processor core until you signed out."
+    },
+    {
+      "kind": "fixed",
       "area": "Settings",
       "text": "The search field at the top of the Settings window can be clicked, and its clear button works. The empty part of the window bar was covering them."
     },
