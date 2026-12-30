@@ -1,0 +1,41 @@
+{
+  "version": "2026.12.59",
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Language",
+      "text": "The desktop, Settings, the lock screen and the common dialogs are translated into Italian and Spanish. They follow the language of the system. Application names are still in English."
+    },
+    {
+      "kind": "added",
+      "area": "Appearance",
+      "text": "A Reset button in Transparency and Blur puts back the default levels of transparency, blur, tint, refraction and edge light."
+    },
+    {
+      "kind": "improved",
+      "area": "Appearance",
+      "text": "Reflected Glass has new default levels: clearer windows and menus, less blur, stronger refraction and a softer edge light. Levels you changed yourself stay as they are."
+    },
+    {
+      "kind": "improved",
+      "area": "Language",
+      "text": "Dates in the top bar, the calendar and the widgets are written in the order of your language, and the calendar week starts on the day used in your region."
+    },
+    {
+      "kind": "improved",
+      "area": "Quick settings",
+      "text": "Long tile names continue on a second line instead of being cut."
+    },
+    {
+      "kind": "improved",
+      "area": "Settings",
+      "text": "The Accessibility page and the long lists of choices, such as those in Default Apps, are built only when you open them, so Settings pages open with less work."
+    },
+    {
+      "kind": "fixed",
+      "area": "Panel layout",
+      "text": "The message shown while you edit the panels no longer covers the logo of the wallpaper."
+    }
+  ]
+}

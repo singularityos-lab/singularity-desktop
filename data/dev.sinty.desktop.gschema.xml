@@ -273,19 +273,19 @@
     </key>
     <key name="window-transparency" type="i">
       <range min="0" max="90"/>
-      <default>12</default>
+      <default>53</default>
       <summary>Window Transparency</summary>
       <description>Percentage of app window background transparency while a background effect is active.</description>
     </key>
     <key name="blur-strength" type="i">
       <range min="0" max="200"/>
-      <default>60</default>
+      <default>21</default>
       <summary>Blur Strength</summary>
       <description>Strength of the compositor blur used by background materials. Above 100 the blur also spreads wider.</description>
     </key>
     <key name="card-transparency" type="i">
       <range min="0" max="90"/>
-      <default>12</default>
+      <default>31</default>
       <summary>Menu and Card Transparency</summary>
       <description>Percentage of background transparency of menus, notifications, OSDs and dialogs while a background effect is active.</description>
     </key>
@@ -297,13 +297,13 @@
     </key>
     <key name="glass-vibrancy" type="i">
       <range min="0" max="100"/>
-      <default>50</default>
+      <default>49</default>
       <summary>Glass Vibrancy</summary>
       <description>Color saturation of the backdrop seen through glass and blur materials.</description>
     </key>
     <key name="liquid-refraction" type="i">
       <range min="0" max="100"/>
-      <default>50</default>
+      <default>67</default>
       <summary>Liquid Glass Refraction</summary>
       <description>How strongly the edge of liquid glass bends the backdrop.</description>
     </key>
@@ -314,7 +314,7 @@
     </key>
     <key name="liquid-highlight" type="i">
       <range min="0" max="100"/>
-      <default>50</default>
+      <default>22</default>
       <summary>Liquid Glass Edge Light</summary>
       <description>Intensity of the light on the rim of liquid glass.</description>
     </key>
