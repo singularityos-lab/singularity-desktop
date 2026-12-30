@@ -1,0 +1,41 @@
+{
+  "version": "2026.12.61",
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Settings",
+      "text": "The Desktop page opens with about 45% less processor time. Its Dock, Panel, Windows and Workspaces pages are now prepared only when you open them."
+    },
+    {
+      "kind": "improved",
+      "area": "Performance",
+      "text": "The first use of the Run dialog, the file preview, the recording indicators and some Settings pages no longer makes the desktop work out the look of every window again."
+    },
+    {
+      "kind": "fixed",
+      "area": "Settings",
+      "text": "The desktop no longer pauses for a moment three seconds after you open a Settings page."
+    },
+    {
+      "kind": "fixed",
+      "area": "Settings",
+      "text": "Opening a setting by its name from another part of the desktop now reaches settings that are inside a second page, such as Dock Gap."
+    },
+    {
+      "kind": "fixed",
+      "area": "Displays",
+      "text": "The current scale is shown before the arrow of its row, like every other row."
+    },
+    {
+      "kind": "fixed",
+      "area": "Terminal",
+      "text": "Round corners and slanted lines of drawn boxes, and wavy underlines, are now visible in Leafs."
+    },
+    {
+      "kind": "fixed",
+      "area": "Pulse Gestures",
+      "text": "While you draw a gesture on the touchpad, the round tip of the trail is at the end of the trail."
+    }
+  ]
+}
