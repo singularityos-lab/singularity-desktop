@@ -31,11 +31,6 @@
       "kind": "fixed",
       "area": "Widgets",
       "text": "The Clock and Calculator widgets are available on every distribution. Before, only Sinty OS had them."
-    },
-    {
-      "kind": "fixed",
-      "area": "Shell",
-      "text": "The shell and the apps give back memory they kept by mistake after some actions."
     }
   ]
 }
