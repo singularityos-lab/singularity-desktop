@@ -5,12 +5,12 @@
     {
       "kind": "added",
       "area": "Languages",
-      "text": "47 applications now speak Italian and Spanish: App Installer, Authenticator, Backups, Browser, Calculator, Calendar, Camera, Characters, Clock, Color Picker, Connections, Contacts, Disk Usage, Disks, Document Scanner, Drive Writer, Edit, Files, Fonts, Git, Help, Leafs, Logs, Machines, Maps, Messages, Monitor, Music, Nearby, News, Notes, Online Accounts, Passwords, Phone, Photos, Podcasts, Printers, QR Codes, Radio, Reader, Store, Tasks, Tour, Translate, Videos, Voice and Weather. Their names and search words in the launcher are translated too."
+      "text": "49 applications now speak Italian and Spanish: App Installer, Authenticator, Backups, Browser, Calculator, Calendar, Camera, Characters, Clock, Color Picker, Connections, Contacts, Disk Usage, Disks, Document Scanner, Drive Writer, Edit, Fediverse, Files, Fonts, Formula, Git, Help, Leafs, Logs, Machines, Maps, Messages, Monitor, Music, Nearby, News, Notes, Online Accounts, Passwords, Phone, Photos, Podcasts, Printers, QR Codes, Radio, Reader, Store, Tasks, Tour, Translate, Videos, Voice and Weather. Their names and search words in the launcher are translated too."
     },
     {
       "kind": "fixed",
       "area": "Languages",
-      "text": "Many texts that always stayed in English can now be translated: the context menus of Files, Monitor and Photos, the categories of the Store, the network graph of Monitor, and the messages of Git."
+      "text": "Many texts that always stayed in English can now be translated: the context menus of Files, Monitor and Photos, the start page and the commands of Edit, the categories of the Store, the network graph of Monitor, and the messages of Git."
     },
     {
       "kind": "fixed",
