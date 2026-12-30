@@ -1,0 +1,26 @@
+{
+  "version": "2026.12.64",
+  "date": "2026-12-31",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Languages",
+      "text": "Lettere, Vector, Atelier, Keyframe, Write, Slides, Database, Spreadsheet, Publish and Draw speak Italian and Spanish. So do the messages of Nearby and of screen and file sharing, such as the request to receive a file. Spreadsheets, databases and other documents keep the same names inside the file, whatever the language of the person who opens them."
+    },
+    {
+      "kind": "fixed",
+      "area": "Languages",
+      "text": "Some short words had the wrong meaning in Italian and Spanish, because the same English word means different things in different apps. They are corrected in Calculator, Formula, Git, Montage, Notes, Reader, Browser and Wave. Git, for example, called its Stage button \"Fase\", which is a phase of a project."
+    },
+    {
+      "kind": "fixed",
+      "area": "Languages",
+      "text": "Tour keeps its name in every language, like the other apps whose name is a product name."
+    },
+    {
+      "kind": "improved",
+      "area": "Spreadsheet",
+      "text": "Changing a number in a large sheet takes about a third less time when a total depends on it. With a total over 50,000 cells, one change went from 0.21 to 0.13 seconds on the same computer."
+    }
+  ]
+}
