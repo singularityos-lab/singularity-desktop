@@ -1,0 +1,16 @@
+{
+  "version": "2026.12.60",
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "kind": "improved",
+      "area": "Terminal",
+      "text": "Leafs uses about a third less processor time while a program writes a lot of text. A row that has not changed is no longer drawn again."
+    },
+    {
+      "kind": "improved",
+      "area": "Performance",
+      "text": "Windows with much text take less work for every frame, because the memory of the frame before is used again."
+    }
+  ]
+}
