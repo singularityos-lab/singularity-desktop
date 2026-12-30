@@ -1,0 +1,41 @@
+{
+  "version": "2026.12.56",
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "Settings",
+      "text": "The search field at the top of the Settings window can be clicked, and its clear button works. The empty part of the window bar was covering them."
+    },
+    {
+      "kind": "fixed",
+      "area": "Keyboard",
+      "text": "Shortcuts such as Ctrl+C and Ctrl+A work with keyboard layouts that have no Latin letters, for example Arabic, Russian, Greek and Hebrew. In the terminal too."
+    },
+    {
+      "kind": "fixed",
+      "area": "Keyboard",
+      "text": "Changing from a layout with a variant to one without no longer keeps the old variant."
+    },
+    {
+      "kind": "improved",
+      "area": "Settings",
+      "text": "The list of keyboard layouts is now called Keyboard Layouts, so a search for \"layout\" finds it. It was called Input Sources."
+    },
+    {
+      "kind": "fixed",
+      "area": "Text",
+      "text": "Text fields such as the launcher search show Arabic, Hebrew and every other script the interface font lacks. Before, they showed empty boxes. The cursor follows text written from right to left."
+    },
+    {
+      "kind": "fixed",
+      "area": "Widgets",
+      "text": "The Clock and Calculator widgets are available on every distribution. Before, only Sinty OS had them."
+    },
+    {
+      "kind": "fixed",
+      "area": "Shell",
+      "text": "The shell and the apps give back memory they kept by mistake after some actions."
+    }
+  ]
+}
