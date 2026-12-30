@@ -803,7 +803,7 @@
     <key name="dock-order" type="as">
       <default>[]</default>
       <summary>Unified dock order (pinned apps + resources)</summary>
-      <description>Interleaved order of the dock's pinned section: entries are pin:&lt;app-id&gt; and res:&lt;uri&gt;. Lets apps and dropped resources be reordered relative to each other. Items not listed fall back to their own settings' order.</description>
+      <description>Interleaved order of the dock's pinned section: entries are pin:&lt;app-id&gt;, res:&lt;uri&gt; and item:&lt;panel item&gt;. Lets apps and dropped resources be reordered relative to each other. Items not listed fall back to their own settings' order.</description>
     </key>
     <key name="overview-widgets" type="a(ssiis)">
       <default>[]</default>

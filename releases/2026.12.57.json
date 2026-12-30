@@ -5,7 +5,7 @@
     {
       "kind": "added",
       "area": "Dock",
-      "text": "The Overview button can move from the panel to the dock and back. Choose Customize in Settings, Desktop, then drag it by its handle."
+      "text": "The Overview button can sit among the app icons of the dock. Right-click it in the panel and choose Move to Dock, then drag it where you want it. Move to Panel takes it back."
     },
     {
       "kind": "added",
@@ -16,6 +16,16 @@
       "kind": "fixed",
       "area": "Dock",
       "text": "Dropping a panel item on the dock no longer adds a broken entry to the pinned apps."
+    },
+    {
+      "kind": "fixed",
+      "area": "Dock",
+      "text": "The order of the dock icons is kept after you customize the layout. Until now every later change to the dock was lost when you signed out."
+    },
+    {
+      "kind": "fixed",
+      "area": "Settings",
+      "text": "Other settings had the same fault: after changing the wallpaper from the panel, for example, later changes made there were not saved."
     },
     {
       "kind": "improved",
