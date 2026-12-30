@@ -1,0 +1,31 @@
+{
+  "version": "2026.12.62",
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "kind": "added",
+      "area": "Languages",
+      "text": "47 applications now speak Italian and Spanish: App Installer, Authenticator, Backups, Browser, Calculator, Calendar, Camera, Characters, Clock, Color Picker, Connections, Contacts, Disk Usage, Disks, Document Scanner, Drive Writer, Edit, Files, Fonts, Git, Help, Leafs, Logs, Machines, Maps, Messages, Monitor, Music, Nearby, News, Notes, Online Accounts, Passwords, Phone, Photos, Podcasts, Printers, QR Codes, Radio, Reader, Store, Tasks, Tour, Translate, Videos, Voice and Weather. Their names and search words in the launcher are translated too."
+    },
+    {
+      "kind": "fixed",
+      "area": "Languages",
+      "text": "Many texts that always stayed in English can now be translated: the context menus of Files, Monitor and Photos, the categories of the Store, the network graph of Monitor, and the messages of Git."
+    },
+    {
+      "kind": "fixed",
+      "area": "Languages",
+      "text": "The Photos widget now follows the language of the desktop."
+    },
+    {
+      "kind": "fixed",
+      "area": "Translate",
+      "text": "The names of the languages are shown in the language of the desktop and sorted in its order."
+    },
+    {
+      "kind": "fixed",
+      "area": "Git",
+      "text": "When a Git command fails, the window now says why. Before, the reason was only written in the log."
+    }
+  ]
+}
