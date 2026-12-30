@@ -1,0 +1,131 @@
+{
+  "version": "2026.12.58",
+  "date": "2026-12-30",
+  "changes": [
+    {
+      "kind": "fixed",
+      "area": "Colour",
+      "text": "The ICC profile chosen for a display in Settings is now applied to the screen."
+    },
+    {
+      "kind": "fixed",
+      "area": "Quick settings",
+      "text": "Quick settings, the calendar and the other panel popups close when you click or tap outside them."
+    },
+    {
+      "kind": "fixed",
+      "area": "Quick settings",
+      "text": "The sections you opened inside quick settings are closed again the next time you open the panel."
+    },
+    {
+      "kind": "fixed",
+      "area": "Quick settings",
+      "text": "The back button of a page opened from quick settings returns to quick settings."
+    },
+    {
+      "kind": "fixed",
+      "area": "Quick settings",
+      "text": "A full battery says that it is charged instead of showing the time it needs."
+    },
+    {
+      "kind": "fixed",
+      "area": "Screenshot",
+      "text": "Esc cancels the selection of an area."
+    },
+    {
+      "kind": "fixed",
+      "area": "Windows",
+      "text": "A window goes back to its previous size when it leaves full screen, also when the app takes a moment to redraw."
+    },
+    {
+      "kind": "fixed",
+      "area": "Windows",
+      "text": "A dialog that opens before the window of its app no longer ends up hidden behind it."
+    },
+    {
+      "kind": "improved",
+      "area": "Windows",
+      "text": "A window that you close shrinks and fades where it is."
+    },
+    {
+      "kind": "added",
+      "area": "Shortcuts",
+      "text": "Ctrl+Print saves a picture of the whole screen at once, and Super+F11 makes any window full screen. Both can be changed in Settings."
+    },
+    {
+      "kind": "improved",
+      "area": "Window switcher",
+      "text": "A quick Alt+Tab goes to the previous window without showing the switcher. Hold Alt and the switcher appears."
+    },
+    {
+      "kind": "added",
+      "area": "Workspaces",
+      "text": "Start typing in the workspace view to search apps, files and settings."
+    },
+    {
+      "kind": "added",
+      "area": "Settings",
+      "text": "Natural scrolling can be turned on for the mouse, separately from the touchpad."
+    },
+    {
+      "kind": "improved",
+      "area": "Settings",
+      "text": "The blur can go up to twice its previous maximum, and the accessibility sliders move in finer steps."
+    },
+    {
+      "kind": "improved",
+      "area": "Settings",
+      "text": "The sliders for night light, transparency, blur and tint follow the pointer without waiting for the screen to be redrawn."
+    },
+    {
+      "kind": "fixed",
+      "area": "Games",
+      "text": "The reminder about the game overlay appears only when a game goes full screen."
+    },
+    {
+      "kind": "fixed",
+      "area": "Apps",
+      "text": "Apps installed from Flathub that ask to be started through the session bus, such as Telegram, now open from the dock and the launcher."
+    },
+    {
+      "kind": "fixed",
+      "area": "Store",
+      "text": "The button of an app shows how far the install is, both in the list and on the page of the app, and changes to Open when it ends."
+    },
+    {
+      "kind": "improved",
+      "area": "Store",
+      "text": "Descriptions keep their paragraphs and lists, and empty reviews are left out."
+    },
+    {
+      "kind": "added",
+      "area": "Files",
+      "text": "Start typing in a folder to search it."
+    },
+    {
+      "kind": "fixed",
+      "area": "Files",
+      "text": "Ctrl+A in the name of a new folder selects the name, not the files behind."
+    },
+    {
+      "kind": "fixed",
+      "area": "Edit",
+      "text": "A new file proposes a name with its extension when you save it."
+    },
+    {
+      "kind": "added",
+      "area": "Photos",
+      "text": "Zoom a photo with the wheel or a pinch, toward the point under the pointer, and drag to move it. The sidebar can be hidden and stays hidden."
+    },
+    {
+      "kind": "fixed",
+      "area": "Photos",
+      "text": "The buttons over a dark photo can be read."
+    },
+    {
+      "kind": "fixed",
+      "area": "Text",
+      "text": "Selected Arabic and Hebrew text is highlighted in single-line fields."
+    }
+  ]
+}

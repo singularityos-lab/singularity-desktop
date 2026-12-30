@@ -278,10 +278,10 @@
       <description>Percentage of app window background transparency while a background effect is active.</description>
     </key>
     <key name="blur-strength" type="i">
-      <range min="0" max="100"/>
+      <range min="0" max="200"/>
       <default>60</default>
       <summary>Blur Strength</summary>
-      <description>Strength of the compositor blur used by background materials.</description>
+      <description>Strength of the compositor blur used by background materials. Above 100 the blur also spreads wider.</description>
     </key>
     <key name="card-transparency" type="i">
       <range min="0" max="90"/>
@@ -841,6 +841,11 @@
       <default>false</default>
       <summary>Natural scrolling on touchpad</summary>
       <description>Applies to two-finger scrolling. Edge scrolling has its own direction, see touchpad-edge-natural-scroll.</description>
+    </key>
+    <key name="mouse-natural-scrolling" type="b">
+      <default>false</default>
+      <summary>Natural scrolling with a mouse</summary>
+      <description>Reverses the direction of the mouse wheel, independently of the touchpad.</description>
     </key>
     <key name="touchpad-two-finger-scroll" type="b">
       <default>true</default>
