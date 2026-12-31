@@ -20,7 +20,7 @@
         {
             "kind": "improved",
             "area": "Languages",
-            "text": "The names, descriptions and texts of all the desktop plugins are in Italian and Spanish."
+            "text": "The names, descriptions and texts of all the desktop plugins, and the descriptions of the keyboard shortcuts, are in Italian and Spanish. The search of the Keyboard page finds a shortcut by its translated name."
         },
         {
             "kind": "fixed",
