@@ -1,0 +1,51 @@
+{
+    "version": "2026.12.68",
+    "date": "2026-12-31",
+    "changes": [
+        {
+            "kind": "fixed",
+            "area": "Apps",
+            "text": "Apps that ask to pick a color from the screen, through the desktop portal, get one. The color picker is now part of the desktop: it magnifies the pixels under the pointer and shows the color code before the click."
+        },
+        {
+            "kind": "added",
+            "area": "Files",
+            "text": "Compact View: names in short columns that scroll sideways, with small icons. It is in the View menu and in the view button of the toolbar."
+        },
+        {
+            "kind": "fixed",
+            "area": "Files",
+            "text": "In the grid and in Compact View, a right click selects the file under the pointer, so the menu acts on that file."
+        },
+        {
+            "kind": "fixed",
+            "area": "Menus",
+            "text": "Menus opened from the top bar had a second border around them."
+        },
+        {
+            "kind": "fixed",
+            "area": "Menus",
+            "text": "A menu from the top bar that reaches the dock is drawn above it."
+        },
+        {
+            "kind": "fixed",
+            "area": "Windows",
+            "text": "With the glass effect on, bright rectangles could appear beside a menu or a small window placed over a translucent one."
+        },
+        {
+            "kind": "fixed",
+            "area": "Displays",
+            "text": "On computers with an NVIDIA card and a second graphics card, a monitor connected to the card that was not the first one could stay black."
+        },
+        {
+            "kind": "fixed",
+            "area": "Windows",
+            "text": "A dialog without a title was shown with the identifier of its app in the workspace view, in Alt+Tab and when placing windows side by side. The name of the app is shown."
+        },
+        {
+            "kind": "fixed",
+            "area": "Search",
+            "text": "Just after signing in, the names of Settings pages were missing from the search for some seconds."
+        }
+    ]
+}
