@@ -13,6 +13,11 @@
             "text": "A wallpaper as large as the screen is shown pixel for pixel, so it is sharper"
         },
         {
+            "kind": "fixed",
+            "area": "Desktop",
+            "text": "The workspaces are named in your language"
+        },
+        {
             "kind": "improved",
             "area": "Apps",
             "text": "Pictures are scaled faster in every app"
