@@ -3,6 +3,11 @@
     "date": "2026-12-31",
     "changes": [
         {
+            "kind": "fixed",
+            "area": "Languages",
+            "text": "With a plugin that has its own translations turned on, such as Color Picker or Share Wi-Fi, the whole desktop went back to English and searching for a setting by its translated name found nothing. It stays in the chosen language."
+        },
+        {
             "kind": "improved",
             "area": "Quick Settings",
             "text": "The tiles have round icons, titles on one line and the same margins on every side. The arrow that opens the page of a setting appears under the pointer or with the keyboard, and a long press opens the page on a touch screen."
@@ -16,6 +21,11 @@
             "kind": "added",
             "area": "Settings",
             "text": "Experiments: a page with the features that are not ready yet, each with its own switch. It opens from the About page when Preview Features is on. The first ones are Tiling and a version of the quick settings with the battery and the buttons in two pills."
+        },
+        {
+            "kind": "improved",
+            "area": "Languages",
+            "text": "The tiles of Timer, Share Wi-Fi, Backups, Color Picker, Camera, Removable Media and Sensors speak Italian and Spanish."
         }
     ]
 }
