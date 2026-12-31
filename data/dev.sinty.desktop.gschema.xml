@@ -639,6 +639,15 @@
       <summary>Window Border Width</summary>
       <description>Width of the accent-colored window border.</description>
     </key>
+    <key name="experiment-quick-settings-header" type="s">
+      <choices>
+        <choice value="row"/>
+        <choice value="pills"/>
+      </choices>
+      <default>'row'</default>
+      <summary>Top of the quick settings</summary>
+      <description>How the battery and the buttons are shown while preview features are enabled: a row or two pills.</description>
+    </key>
     <key name="preview-features-enabled" type="b">
       <default>false</default>
       <summary>Enable Preview Features</summary>
