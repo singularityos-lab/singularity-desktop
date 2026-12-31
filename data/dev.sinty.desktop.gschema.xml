@@ -687,7 +687,7 @@
     <key name="switcher-style" type="s">
       <default>'list'</default>
       <summary>App Switcher Style</summary>
-      <description>Layout style of the Alt+Tab switcher: 'list' (vertical, icon+title) or 'grid' (horizontal icons)</description>
+      <description>Layout of the Alt+Tab switcher: 'list' (icon and title), 'grid' (window previews) or 'icons' (app icons)</description>
     </key>
     <key name="do-not-disturb" type="b">
       <default>false</default>

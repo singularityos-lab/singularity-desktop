@@ -1,0 +1,31 @@
+{
+    "version": "2026.12.67",
+    "date": "2026-12-31",
+    "changes": [
+        {
+            "kind": "fixed",
+            "area": "Appearance",
+            "text": "With the glass effect on, the round buttons of a window could vanish over a dark page or a dark picture. They stay readable over light and dark content."
+        },
+        {
+            "kind": "fixed",
+            "area": "Apps",
+            "text": "The start page of Wave kept an empty half with a blue line when there was nothing recent to show."
+        },
+        {
+            "kind": "added",
+            "area": "Windows",
+            "text": "Alt+Tab can show only the icons of the open windows, with the title of the selected one below: choose App icons in Settings, Desktop, Window Switcher."
+        },
+        {
+            "kind": "fixed",
+            "area": "Settings",
+            "text": "The Window Switcher layout named Grid (icons) shows window previews, so it is now named Window previews."
+        },
+        {
+            "kind": "fixed",
+            "area": "Videos",
+            "text": "Without the GStreamer base plugins, Videos asked for a package that it does not use. It now names the right ones."
+        }
+    ]
+}
