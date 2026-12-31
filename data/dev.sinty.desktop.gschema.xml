@@ -887,6 +887,11 @@
       <summary>Check spelling</summary>
       <description>Underline misspelled words in text fields and offer corrections in their context menu.</description>
     </key>
+    <key name="super-scroll-workspaces" type="b">
+      <default>false</default>
+      <summary>Super and scroll switches workspaces</summary>
+      <description>Hold Super and turn the scroll wheel to move to the previous or next workspace.</description>
+    </key>
     <key name="gestures-enabled" type="b">
       <default>true</default>
       <summary>Touchpad gestures</summary>
