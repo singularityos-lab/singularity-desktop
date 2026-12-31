@@ -1,0 +1,16 @@
+{
+    "version": "2026.12.65",
+    "date": "2026-12-31",
+    "changes": [
+        {
+            "kind": "added",
+            "area": "Languages",
+            "text": "The login screen, the lock screen, the password and fingerprint requests, the keyring and the questions an app asks before it shares the screen or uses a USB device speak Italian and Spanish. The login screen also writes the day and the month in your language."
+        },
+        {
+            "kind": "added",
+            "area": "Languages",
+            "text": "Music and Videos explain in Italian and Spanish what goes wrong with Spotify, YouTube, Jellyfin, Nextcloud and the other online libraries. The screen reader speaks Spanish."
+        }
+    ]
+}
