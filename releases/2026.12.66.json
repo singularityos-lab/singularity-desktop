@@ -1,0 +1,46 @@
+{
+    "version": "2026.12.66",
+    "date": "2026-12-31",
+    "changes": [
+        {
+            "kind": "fixed",
+            "area": "Desktop",
+            "text": "The workspace view closes without dropped frames and opens with fewer: the wallpaper was scaled again on the processor every time, and the previews at every step of the animation"
+        },
+        {
+            "kind": "improved",
+            "area": "Desktop",
+            "text": "A wallpaper as large as the screen is shown pixel for pixel, so it is sharper"
+        },
+        {
+            "kind": "improved",
+            "area": "Apps",
+            "text": "Pictures are scaled faster in every app"
+        },
+        {
+            "kind": "fixed",
+            "area": "Apps",
+            "text": "Start pages with many templates keep their actions in view while the templates scroll beside them"
+        },
+        {
+            "kind": "added",
+            "area": "Write",
+            "text": "The built-in templates are in Italian and Spanish too"
+        },
+        {
+            "kind": "fixed",
+            "area": "Draw",
+            "text": "Long template names no longer squeeze the start page, and its subtitle is translated"
+        },
+        {
+            "kind": "fixed",
+            "area": "Keyframe",
+            "text": "The app keeps its name in every language"
+        },
+        {
+            "kind": "fixed",
+            "area": "Spreadsheet",
+            "text": "The app keeps its name in every language"
+        }
+    ]
+}
