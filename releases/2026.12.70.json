@@ -1,0 +1,36 @@
+{
+    "version": "2026.12.70",
+    "date": "2026-12-31",
+    "changes": [
+        {
+            "kind": "fixed",
+            "area": "Lock screen",
+            "text": "The right password could be refused forever on systems without the PAM file of the lock screen, such as some installations built from source. The lock screen now uses the login rules of the system in that case."
+        },
+        {
+            "kind": "improved",
+            "area": "Lock screen",
+            "text": "A problem of the system while checking the password is no longer shown as a wrong password, and a wrong password typed with Caps Lock on says so."
+        },
+        {
+            "kind": "fixed",
+            "area": "Dock",
+            "text": "The preview of a window stayed open after a click on its icon and above the overview. It closes on the click and comes back the next time the pointer goes over the icon."
+        },
+        {
+            "kind": "improved",
+            "area": "Languages",
+            "text": "The names, descriptions and texts of all the desktop plugins are in Italian and Spanish."
+        },
+        {
+            "kind": "fixed",
+            "area": "Settings",
+            "text": "The search field of Plugins, Keyboard, Input Sources, Focus Modes and other pages touched the content below or had a different width. All of them now have the same space and width."
+        },
+        {
+            "kind": "fixed",
+            "area": "Settings",
+            "text": "Plugins without an icon of their own showed a broken image."
+        }
+    ]
+}
