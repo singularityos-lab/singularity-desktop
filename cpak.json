@@ -4,7 +4,7 @@
   "name": "Sinty Desktop",
   "description": "The complete Sinty desktop session.",
   "version": "0.1.0",
-  "image": "ghcr.io/singularityos-lab/singularity-desktop@sha256:6ed2e3a7fe29cdf990fd807b883a6912cce1bf5efaf22522d90b620ee7a4d42b",
+  "image": "ghcr.io/singularityos-lab/singularity-desktop@sha256:388f3bd374ed202976a14dd8a05c64c28a02da2c887b8cb6c6344e990f663d27",
   "binaries": [
     "/usr/bin/singularity-cpak-session",
     "/usr/bin/singularity-cpak-login"
